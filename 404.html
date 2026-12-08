@@ -1,21 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found | OpsMastery Labs</title>
-  <meta name="description" content="Open source tools for observability and reliability work, from OpsMastery Labs.">
-  <link rel="canonical" href="https://opsmastery.dev/">
-  <meta property="og:title" content="Page not found | OpsMastery Labs">
-  <meta property="og:description" content="Open source tools for observability and reliability work, from OpsMastery Labs.">
-  <meta property="og:url" content="https://opsmastery.dev/">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#111217">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1222">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
+  <script>try{var t=localStorage.getItem("labs-theme");if(t==="light"||t==="auto"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-  <header><div class="wrap"><a class="brand" href="/"><img src="/assets/brand/opsmastery-mark.svg" alt="" width="32" height="32">OpsMastery Labs</a></div></header>
-  <main><div class="wrap hero"><h1>That page isn't here.</h1><p class="lead"><a href="/">Go to OpsMastery Labs</a> or <a href="https://tvt.opsmastery.dev/">the tvt site</a>.</p></div></main>
+  <header class="site"><div class="wrap"><a class="brand" href="/"><img class="logo-dark" src="/assets/brand/opsmastery-labs-logo-dark.svg" alt="OpsMastery Labs" width="146" height="36"><img class="logo-light" src="/assets/brand/opsmastery-labs-logo-light.svg" alt="OpsMastery Labs" width="146" height="36"></a></div></header>
+  <main class="hero-band"><div class="wrap hero">
+    <span class="badge"><span class="pill">404</span>Not found</span>
+    <h1>That page isn't here.</h1>
+    <p class="lead">It may have moved. The Labs home page and the tvt site have the rest.</p>
+    <div class="actions"><a class="btn primary" href="/">OpsMastery Labs</a><a class="btn ghost" href="https://tvt.opsmastery.dev/">The tvt site</a></div>
+  </div></main>
 </body>
 </html>

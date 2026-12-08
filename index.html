@@ -1,53 +1,211 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpsMastery Labs</title>
-  <meta name="description" content="Open source tools for observability and reliability work, from OpsMastery Labs.">
+  <title>OpsMastery Labs: open-source tools for observability cost and quality</title>
+  <meta name="description" content="OpsMastery Labs builds open-source tools for observability cost and quality: tvt finds the telemetry nobody reads, with a FOCUS cost receiver, an incident replay bench and a migration kit on the way.">
   <link rel="canonical" href="https://opsmastery.dev/">
-  <meta property="og:title" content="OpsMastery Labs">
-  <meta property="og:description" content="Open source tools for observability and reliability work, from OpsMastery Labs.">
-  <meta property="og:url" content="https://opsmastery.dev/">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://opsmastery.dev/assets/brand/opsmastery-mark-512.png">
-  <meta name="theme-color" content="#111217">
+  <meta name="theme-color" content="#0b1222">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
+  <script>try{var t=localStorage.getItem("labs-theme");if(t==="light"||t==="auto"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpsMastery Labs">
+  <meta property="og:title" content="OpsMastery Labs">
+  <meta property="og:description" content="Open-source tools for observability cost and quality. Every number traces back to evidence.">
+  <meta property="og:url" content="https://opsmastery.dev/">
+  <meta property="og:image" content="https://opsmastery.dev/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "OpsMastery Labs",
+    "url": "https://opsmastery.dev/",
+    "logo": "https://opsmastery.dev/assets/brand/opsmastery-mark-512.png",
+    "email": "hello@opsmastery.dev",
+    "sameAs": ["https://github.com/opsmastery"]
+  }
+  </script>
 </head>
 <body>
-  <header><div class="wrap"><a class="brand" href="/"><img src="/assets/brand/opsmastery-mark.svg" alt="" width="32" height="32">OpsMastery Labs</a>
-    <nav aria-label="Main"><a href="#tools">Tools</a><a href="#about">About</a><a href="https://github.com/opsmastery">GitHub</a></nav>
-  </div></header>
-  <main>
-    <div class="wrap hero">
-      <span class="eyebrow">Open source</span>
-      <h1>Tools for the people who keep systems running.</h1>
-      <p class="lead">Small, focused tools for observability and reliability work. Built by practitioners, tested on real stacks, and free to use.</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="announce"><span class="tag">New</span>tvt v0.1.0 is out<span class="long">: find the telemetry nobody reads and cut it with a reviewed pull request</span>. <a href="https://tvt.opsmastery.dev/">See tvt</a></div>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img class="logo-dark" src="/assets/brand/opsmastery-labs-logo-dark.svg" alt="OpsMastery Labs" width="146" height="36">
+        <img class="logo-light" src="/assets/brand/opsmastery-labs-logo-light.svg" alt="OpsMastery Labs" width="146" height="36">
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li class="hide-sm"><a href="#tools">Tools</a></li>
+          <li class="hide-sm"><a href="#principles">Principles</a></li>
+          <li class="hide-sm"><a href="#about">About</a></li>
+          <li><a href="https://github.com/opsmastery">GitHub</a></li>
+          <li><a class="nav-cta" href="https://tvt.opsmastery.dev/#install">Try tvt</a></li>
+        </ul>
+      </nav>
+      <div class="theme" role="group" aria-label="Color theme">
+        <button type="button" data-set="dark">Dark</button><button type="button" data-set="light">Light</button><button type="button" data-set="auto">Auto</button>
+      </div>
     </div>
-    <section id="tools"><div class="wrap">
-      <h2>Tools</h2>
-      <div class="grid">
-        <article class="card tool">
-          <div class="tool-head"><img src="/assets/tvt-mark.svg" alt="" width="40" height="40"><div><h3>tvt</h3><span class="tag">Telemetry Value Tracker</span></div></div>
-          <p>Finds the metrics, labels and logs you pay for but never query. It proposes safe cuts as pull requests you review, and it never changes anything on its own. Works with Grafana, Prometheus, Mimir, Loki and the OpenTelemetry Collector.</p>
-          <div class="links"><a href="https://tvt.opsmastery.dev/">Website</a><a href="https://github.com/opsmastery/tvt">GitHub</a></div>
-        </article>
-        <article class="card next">
-          <h3>Next in the lab</h3>
-          <p>More tools for telemetry and incident work are in development. Follow the GitHub org to see them first.</p>
-          <div class="links"><a href="https://github.com/opsmastery">github.com/opsmastery</a></div>
-        </article>
+  </header>
+
+  <main id="main">
+    <div class="hero-band">
+      <div class="wrap hero">
+        <a class="badge" href="https://tvt.opsmastery.dev/"><span class="pill">tvt v0.1.0</span>Our first tool is out</a>
+        <h1>Spend less on observability. <span class="grad-text">Keep what matters.</span></h1>
+        <p class="lead">OpsMastery Labs builds open-source tools for the people who run observability platforms: find what nobody reads, put billed cost next to usage, test AI agents on real incidents, and leave a vendor without losing what matters. Every number traces back to evidence.</p>
+        <div class="actions">
+          <a class="btn primary" href="#tools">Explore the tools</a>
+          <a class="btn ghost" href="https://github.com/opsmastery">GitHub</a>
+        </div>
+        <ul class="proof" aria-label="What every Labs tool shares">
+          <li>Apache 2.0</li>
+          <li>Read-only by default</li>
+          <li>Signed releases</li>
+          <li>OpenTelemetry-native</li>
+          <li>Vendor-neutral</li>
+        </ul>
       </div>
-    </div></section>
-    <section id="about"><div class="wrap">
-      <h2>About</h2>
-      <div class="grid">
-        <div class="card"><h3>Who builds this</h3><p>OpsMastery Labs is run by Jason Vance, a reliability engineering leader who has run NOC, SRE and capacity teams. It is part of OpsMastery, the community behind the <a href="https://www.opsmasterysummit.com/">OpsMastery Summit</a> in Salt Lake City.</p></div>
-        <div class="card"><h3>Get in touch</h3><p>Email <a href="mailto:hello@opsmastery.dev">hello@opsmastery.dev</a>, connect on <a href="https://www.linkedin.com/in/jason-s-vance/">LinkedIn</a>, or <a href="https://www.opsmasterysummit.com/book">book time</a> to talk about your stack.</p><p>Security reports go to <a href="mailto:security@opsmastery.dev">security@opsmastery.dev</a>.</p></div>
+    </div>
+
+    <section id="tools" aria-labelledby="tools-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">The suite</span>
+          <h2 id="tools-h">One family of tools for observability cost and quality</h2>
+          <p class="intro">They share one CLI shape (<code>init</code>, <code>scan</code>, <code>report</code>, <code>check</code>), JSON and HTML reports, and one rule: a tool that can't prove a claim says so.</p>
+        </div>
+        <div class="suite">
+          <article class="tool current">
+            <div class="top"><img src="/assets/tools/tvt-mark.svg" alt="" width="44" height="44"><span class="status live">v0.1.0</span></div>
+            <h3>Telemetry Value Tracker<small>tvt</small></h3>
+            <p>Finds the metrics, labels and log streams nobody reads, prices them, and cuts them with a reviewed pull request. A CI gate refuses anything an alert, SLO or viewed dashboard needs.</p>
+            <div class="links"><a class="more" href="https://tvt.opsmastery.dev/">Website</a><a class="more" href="https://github.com/opsmastery/tvt">GitHub</a></div>
+          </article>
+          <article class="tool">
+            <div class="top"><img src="/assets/tools/fcr-mark.svg" alt="" width="44" height="44"><span class="status planned">Planned</span></div>
+            <h3>FOCUS Cost Receiver<small>fcr</small></h3>
+            <p>Turns billing data in the FinOps FOCUS format into OpenTelemetry or Prometheus metrics, so spend sits next to usage in the dashboards you already have. Part of the tvt family: it lets tvt report savings in billed dollars.</p>
+          </article>
+          <article class="tool">
+            <div class="top"><img src="/assets/tools/irb-mark.svg" alt="" width="44" height="44"><span class="status dev">In development</span></div>
+            <h3>Incident Replay Bench<small>irb</small></h3>
+            <p>Replays real past incidents against any AI SRE agent and scores how well it finds the root cause: accuracy, evidence, speed, cost and safety. Compare agents on your incidents, not their demos.</p>
+          </article>
+          <article class="tool">
+            <div class="top"><img src="/assets/tools/omk-mark.svg" alt="" width="44" height="44"><span class="status dev">In development</span></div>
+            <h3>Observability Migration Kit<small>omk</small></h3>
+            <p>Moves dashboards, monitors and SLOs out of a vendor into open formats, skips what nobody uses, and replays old and new alerts on the same data to prove they still fire the same.</p>
+          </article>
+        </div>
+        <p class="note">Want early access to a tool that isn't public yet? <a href="mailto:hello@opsmastery.dev">Email us</a> or follow the <a href="https://github.com/opsmastery">GitHub org</a> to see new repos first.</p>
       </div>
-    </div></section>
+    </section>
+
+    <section id="principles" class="alt" aria-labelledby="principles-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Principles</span>
+          <h2 id="principles-h">How every Labs tool is built</h2>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>Honesty over hype</h3><p>Every number a tool shows traces back to queries, configs or transcripts. Known gaps and limits are listed in the report and the docs, not hidden.</p></div>
+          <div class="card c-teal"><h3>Least lossy change first</h3><p>Changes go into the pipeline config you already run: Prometheus, Alloy, the OpenTelemetry Collector, Fluent Bit. Each one is validated before you see it.</p></div>
+          <div class="card c-violet"><h3>Safe by default</h3><p>Read-only against your backends, tagged requests, and a run that loses a backend fails instead of returning partial results.</p></div>
+          <div class="card c-indigo"><h3>Useful on its own</h3><p>Every tool is open source under Apache 2.0 and works without an account, an agent or anything to host.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-h">
+      <div class="wrap two">
+        <div>
+          <span class="kicker">About</span>
+          <h2 id="about-h">Built by practitioners</h2>
+          <p class="intro">OpsMastery Labs is run by Jason Vance, a reliability engineering leader who has run NOC, SRE and capacity teams. It is part of OpsMastery, the community behind the <a href="https://www.opsmasterysummit.com/">OpsMastery Summit</a> in Salt Lake City.</p>
+        </div>
+        <div class="card c-green">
+          <h3>Get in touch</h3>
+          <p>Email <a href="mailto:hello@opsmastery.dev">hello@opsmastery.dev</a>, connect on <a href="https://www.linkedin.com/in/jason-s-vance/">LinkedIn</a>, or <a href="https://www.opsmasterysummit.com/book">book time</a> to talk about your stack.</p>
+          <p style="margin-top:10px">Security reports go to <a href="mailto:security@opsmastery.dev">security@opsmastery.dev</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="alt" aria-labelledby="start-h">
+      <div class="wrap">
+        <div class="cta">
+          <h2 id="start-h">Start with tvt</h2>
+          <p>Point it at a Grafana stack, read the report, and decide for yourself. Nothing changes until you merge a pull request.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://tvt.opsmastery.dev/#install">Install tvt</a>
+            <a class="btn ghost" href="https://github.com/opsmastery/tvt">tvt on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer><div class="wrap">OpsMastery Labs. Tools are open source under the Apache License 2.0. No trackers on this site.<br>30 E Broadway, Suite 203 #1324, Salt Lake City, UT 84111</div></footer>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div class="labs">
+          <img class="logo-dark" src="/assets/brand/opsmastery-labs-logo-dark.svg" alt="OpsMastery Labs" width="146" height="36">
+          <img class="logo-light" src="/assets/brand/opsmastery-labs-logo-light.svg" alt="OpsMastery Labs" width="146" height="36">
+          <p>Open-source tools for observability cost and quality. Tools are open source under the Apache License 2.0.</p>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="https://tvt.opsmastery.dev/">Telemetry Value Tracker</a></li>
+            <li><a href="#tools">FOCUS Cost Receiver</a></li>
+            <li><a href="#tools">Incident Replay Bench</a></li>
+            <li><a href="#tools">Observability Migration Kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>OpsMastery</h4>
+          <ul>
+            <li><a href="https://www.opsmasterysummit.com/">OpsMastery Summit</a></li>
+            <li><a href="https://www.opsmasterysummit.com/book">Book time</a></li>
+            <li><a href="mailto:hello@opsmastery.dev">Email</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://github.com/opsmastery">GitHub</a></li>
+            <li><a href="https://github.com/opsmastery/tvt/discussions">Discussions</a></li>
+            <li><a href="mailto:security@opsmastery.dev">Security</a></li>
+            <li><a href="https://www.linkedin.com/in/jason-s-vance/">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <span>OpsMastery Labs · 30 E Broadway, Suite 203 #1324 · Salt Lake City, UT 84111</span>
+        <span>This site sets no cookies and runs no analytics or trackers.</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement, buttons = document.querySelectorAll(".theme button");
+      function show(t) { buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === t)); }); }
+      show(root.dataset.theme);
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          root.dataset.theme = b.dataset.set; show(b.dataset.set);
+          try { localStorage.setItem("labs-theme", b.dataset.set); } catch (e) {}
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
