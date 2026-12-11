@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tvt: Telemetry Value Tracker · OpsMastery Labs</title>
+  <meta name="description" content="tvt finds the metrics, labels and log streams nobody reads, prices them, and opens a reviewed pull request to cut them. Open source, read-only, and safe by default. v0.1.0 is out.">
+  <link rel="canonical" href="https://opsmastery.dev/tvt/">
+  <meta name="theme-color" content="#0b1222">
+  <link rel="icon" href="/assets/tvt/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script>try{var t=localStorage.getItem("labs-theme");if(t==="light"||t==="auto"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpsMastery Labs">
+  <meta property="og:title" content="tvt: Telemetry Value Tracker">
+  <meta property="og:description" content="Find the telemetry nobody reads. Cut it with a reviewed pull request.">
+  <meta property="og:url" content="https://opsmastery.dev/tvt/">
+  <meta property="og:image" content="https://opsmastery.dev/assets/tvt/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "tvt (Telemetry Value Tracker)",
+    "softwareVersion": "0.1.0",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Linux, macOS, Windows",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "url": "https://opsmastery.dev/tvt/",
+    "downloadUrl": "https://github.com/opsmastery/tvt/releases/tag/v0.1.0",
+    "codeRepository": "https://github.com/opsmastery/tvt",
+    "publisher": { "@type": "Organization", "name": "OpsMastery Labs", "url": "https://github.com/opsmastery" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="announce"><span class="tag">New</span>tvt v0.1.0 is out<span class="long">: signed, reproducible, and installed with one command</span>. <a href="https://github.com/opsmastery/tvt/releases/tag/v0.1.0">Read the release notes</a></div>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="/tvt/">
+        <img class="logo-dark" src="/assets/tvt/brand/tvt-logo-dark.svg" alt="tvt" width="83" height="32"><img class="logo-light" src="/assets/tvt/brand/tvt-logo-light.svg" alt="tvt" width="83" height="32">
+        <span class="by">an open-source tool by<strong>OpsMastery Labs</strong></span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li class="hide-sm"><a href="/">Labs</a></li>
+          <li class="hide-sm"><a href="#how">How it works</a></li>
+          <li class="hide-sm"><a href="#safety">Safety</a></li>
+          <li class="hide-sm"><a href="#suite">Labs suite</a></li>
+          <li class="hide-sm"><a href="https://github.com/opsmastery/tvt/tree/main/docs">Docs</a></li>
+          <li><a href="https://github.com/opsmastery/tvt">GitHub</a></li>
+          <li><a class="nav-cta" href="#install">Install</a></li>
+        </ul>
+      </nav>
+      <div class="theme" role="group" aria-label="Color theme">
+        <button type="button" data-set="dark">Dark</button><button type="button" data-set="light">Light</button><button type="button" data-set="auto">Auto</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero-band">
+      <div class="wrap hero">
+        <a class="badge" href="https://github.com/opsmastery/tvt/releases/tag/v0.1.0"><span class="pill">v0.1.0</span>Now available, open source</a>
+        <h1>Find the telemetry nobody reads. <span class="grad-text">Cut it safely.</span></h1>
+        <p class="lead">tvt reads your dashboards, alerts and query logs to learn which metrics, labels and log streams anyone actually uses. It prices the rest, then opens a pull request to drop, aggregate or reroute them. A person reviews every change, and a pre-merge check refuses anything that would break an alert, an SLO or a viewed dashboard.</p>
+        <div class="actions">
+          <a class="btn primary" href="#install">Get started</a>
+          <a class="btn ghost" href="https://github.com/opsmastery/tvt">View on GitHub</a>
+        </div>
+        <div><code class="install-line"><span class="p">$</span> curl -fsSL https://github.com/opsmastery/tvt/releases/latest/download/install.sh | sh</code></div>
+        <ul class="proof" aria-label="Release facts">
+          <li>Apache 2.0</li>
+          <li>Cosign-signed releases</li>
+          <li>Reproducible builds</li>
+          <li>Linux, macOS, Windows</li>
+          <li>No agents, nothing to host</li>
+        </ul>
+        <div class="tiles" aria-label="What tvt promises">
+          <div class="tile c-cyan"><div class="label">Your backends</div><div class="value">Read-only</div></div>
+          <div class="tile c-teal"><div class="label">Every change</div><div class="value">A reviewed PR</div></div>
+          <div class="tile c-violet"><div class="label">When in doubt</div><div class="value">It keeps the data</div></div>
+        </div>
+        <figure class="shot demo">
+          <div class="frame">
+            <video autoplay muted loop playsinline preload="metadata" width="1280" height="720" poster="/assets/tvt/tvt-demo-poster.jpg" aria-label="Terminal recording: tvt report finds 50 recommendations worth 314.76 USD a month in metrics; tvt why lists who reads a metric; tvt propose writes 1155 drops into four pipeline configs; tvt check passes that change, then refuses a hand edit that drops a metric two alerts need.">
+              <source src="/assets/tvt/tvt-demo.mp4" type="video/mp4">
+              <img src="/assets/tvt/tvt-demo.gif" width="1280" height="720" alt="Terminal recording of tvt report, why, propose and check on the tvt test lab.">
+            </video>
+          </div>
+          <figcaption>tvt v0.1.0 on a saved scan of the tvt test lab: report, why, propose, then the CI gate passing tvt's change and refusing a hand edit that breaks two alerts. Real output; propose's run of about a minute is cut.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">How it works</span>
+          <h2 id="how-h">One binary, four commands</h2>
+          <p class="intro">Run it from a laptop or a CI job. Nothing to host.</p>
+        </div>
+        <ol class="steps">
+          <li><strong>Scan</strong> <code>tvt scan</code> reads Grafana dashboards and view logs, alert and recording rules, and the query logs of Prometheus, Mimir and Loki. It builds a usage graph: which signal feeds which panel, alert or query, and what each one costs.</li>
+          <li><strong>Report</strong> <code>tvt report</code> ranks what nobody reads by monthly savings and writes an HTML and JSON report. <code>tvt why</code> shows every reader of a signal, so you can check any recommendation yourself.</li>
+          <li><strong>Propose</strong> <code>tvt propose</code> writes the change in the format of the pipeline that ingests the signal: Prometheus relabel rules, Grafana Alloy, the OpenTelemetry Collector or Fluent Bit. Each change opens as a draft pull request, with its revert ready.</li>
+          <li><strong>Check</strong> <code>tvt check</code> runs in your CI, offline. It judges the change against the protection manifest and fails it if anything an alert, SLO, viewed dashboard or record needs would be dropped.</li>
+        </ol>
+        <p class="note">After a change merges, the next scans measure what it actually saved, so the report shows measured savings, not estimates.</p>
+      </div>
+    </section>
+
+    <section id="see" class="alt" aria-labelledby="see-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">See it work</span>
+          <h2 id="see-h">Evidence for every number</h2>
+          <p class="intro">From the tvt test lab, a small Grafana stack seeded with known waste and known readers.</p>
+        </div>
+        <figure class="shot wide">
+          <div class="frame">
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="/assets/tvt/report-recommendations.png" width="1280" height="720" loading="lazy" alt="The tvt HTML report's recommendations table: each row names the change, the claim and the cheapest check, the monthly saving, the minutes to check it, and the owner.">
+          </div>
+          <figcaption>Every recommendation states its claim, the cheapest way to check it, what it saves and who owns it.</figcaption>
+        </figure>
+        <div class="views">
+          <figure>
+            <h3>The report</h3>
+            <img src="/assets/tvt/report-summary.png" width="1280" height="330" alt="The top of the tvt report: recommendations, metric and stream savings per month, usage log coverage, and what is held back.">
+            <figcaption>One self-contained HTML page, plus JSON for your own tooling.</figcaption>
+          </figure>
+          <figure>
+            <h3>Why is this kept?</h3>
+<pre class="term"><code>$ tvt why shop_cart_operations_total
+  class keep_high; owner shop
+  costs 39.00 USD/month
+  last read 2026-11-23
+
+readers (5)
+  observed exact, dashboard JSON
+    Shop Overview / Cart operations
+  observed exact, query log
+    the same panel, as Prometheus ran it
+  observed inferred, assumed
+    Shop Overview / Counter rate
+<span class="dim">  observed inferred, query log
+    a sweep over every metric name:
+    never keeps a signal on its own</span></code></pre>
+            <figcaption>Every reader, where tvt saw it, and whether it's exact or assumed. Output trimmed to fit.</figcaption>
+          </figure>
+          <figure>
+            <h3>The gate in CI</h3>
+<pre class="term"><code>$ tvt check --base origin/main
+manifest scan 8: 1774 protected
+changed: alloy/config.alloy
+changed: otelcol/config.yaml
+changed: prometheus/scrape/lab.yml
+<span class="ok">PASS</span>
+
+<span class="dim"># drop a protected metric instead:</span>
+REFUSED: 1 findings
+  protected_signal: drops
+  shop_checkout_attempts_total,
+  hard_keep (protected in the
+  manifest before this change)</code></pre>
+            <figcaption>Offline, against the committed manifest. Exit 4 blocks the merge. Output trimmed to fit.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="proposes" aria-labelledby="proposes-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">What it proposes</span>
+          <h2 id="proposes-h">The least lossy change wins</h2>
+          <p class="intro">The change that keeps every reader working comes first. Dropping is the last resort, not the first.</p>
+        </div>
+        <ul class="checklist">
+          <li>Remove a label nobody groups or filters by, or aggregate it away and keep the totals (behind <code>--label-drops</code> until a precision review on real data passes)</li>
+          <li>Scrape less often where dashboards use coarse steps</li>
+          <li>Send log lines below warn to a cheaper tier</li>
+          <li>Route an unread log stream to cold storage</li>
+          <li>Sample an unread stream that can't be rerouted</li>
+          <li>Collapse repeated log lines into one line with a count</li>
+          <li>Measure large keys in log lines and what capping them would save</li>
+          <li>Move dormant metrics to a cheaper tenant tier in Alloy</li>
+          <li>Drop a metric nothing reads</li>
+          <li>Hand line-level cuts to zeroreads, with the pattern and its cost</li>
+          <li>Flag costly rules: duplicates, unread recording rules, LogQL that parses raw logs</li>
+        </ul>
+        <p class="note">Records are never sampled, collapsed or dropped: audit logs, deploy and change events, and agent tool-call spans keep their outcome.</p>
+      </div>
+    </section>
+
+    <section id="safety" class="alt" aria-labelledby="safety-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Safety</span>
+          <h2 id="safety-h">Built so it can't hurt the stack it reads</h2>
+          <p class="intro">Cutting the wrong signal during an incident costs more than the bill. tvt is designed around that.</p>
+        </div>
+        <div class="grid five">
+          <div class="card"><h3>Read-only</h3><p>tvt reads through backend read APIs only, and tags every request so your own logs show exactly what it read. The only writes are Git pull requests.</p></div>
+          <div class="card c-violet"><h3>Fails closed</h3><p>A query it can't parse, a data source it doesn't read, or a backend that stops answering counts as a reader, never as "unused". A scan that loses a backend writes nothing.</p></div>
+          <div class="card c-teal"><h3>Hard keeps</h3><p>Alerts, recording rules, SLOs and viewed dashboards are never candidates. Warn-level and higher log lines are never dropped.</p></div>
+          <div class="card c-green"><h3>Least lossy first</h3><p>tvt prefers aggregating, downsampling or routing to cold storage over deleting, and every change ships with its revert.</p></div>
+          <div class="card c-indigo"><h3>Signed releases</h3><p>Release checksums are signed with cosign and builds are reproducible, so you can verify the binary you run.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stacks" aria-labelledby="stacks-h">
+      <div class="wrap two">
+        <div>
+          <span class="kicker">Integrations</span>
+          <h2 id="stacks-h">Works with your stack</h2>
+          <p class="intro">Self-hosted Grafana or Grafana Cloud. More backends are on the roadmap.</p>
+          <h3>Reads</h3>
+          <ul class="pill-row">
+            <li>Grafana (OSS and Cloud)</li><li>Prometheus</li><li>Mimir</li><li>Loki</li><li>OpenTelemetry Collector</li>
+          </ul>
+          <h3>Writes changes for</h3>
+          <ul class="pill-row">
+            <li>Prometheus</li><li>Grafana Alloy</li><li>OpenTelemetry Collector</li><li>Fluent Bit</li>
+          </ul>
+          <p class="note">Running something else? <a href="https://github.com/opsmastery/tvt/discussions">Tell us what you use</a>.</p>
+        </div>
+        <div>
+          <span class="kicker">Self-observing</span>
+          <h2>Observability of its own</h2>
+          <p class="intro">tvt emits its own traces and metrics over OTLP, with bounded labels and no tokens, names or queries at the default level. Point it at your collector and watch it work.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="alt" aria-labelledby="install-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Install</span>
+          <h2 id="install-h">Running in a minute</h2>
+          <p class="intro">One binary for Linux, macOS and Windows. On Linux or macOS, the install script downloads the latest release, verifies it and puts <code>tvt</code> on your PATH. Windows archives are on the <a href="https://github.com/opsmastery/tvt/releases/latest">releases page</a>.</p>
+        </div>
+<pre><code>curl -fsSL https://github.com/opsmastery/tvt/releases/latest/download/install.sh | sh
+tvt version
+tvt init --grafana https://grafana.example.com --prom https://prometheus.example.com</code></pre>
+        <p class="note">The script checks the archive against the release's signed <code>checksums.txt</code>, and checks the cosign signature too when <code>cosign</code> is installed (<code>TVT_VERIFY=strict</code> requires it). It never runs <code>sudo</code>. To download and verify by hand, follow <a href="https://github.com/opsmastery/tvt/blob/main/docs/install.md">docs/install.md</a>.</p>
+        <p class="note">From source with Go 1.27 or later: <code>go install github.com/opsmastery/tvt/cmd/tvt@latest</code>. Want to try it without your own stack? <a href="https://github.com/opsmastery/tvt-lab">tvt-lab</a> runs a local Grafana stack seeded with known waste.</p>
+      </div>
+    </section>
+
+    <section id="status" aria-labelledby="status-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Project status</span>
+          <h2 id="status-h">v0.1.0 is out</h2>
+          <p class="intro"><a href="https://github.com/opsmastery/tvt/releases/tag/v0.1.0">v0.1.0</a> is the first stable release, tested end to end on a local lab and on a Grafana Cloud stack, and installed and verified on clean macOS and Linux machines.</p>
+        </div>
+        <div class="release">
+          <div class="card">
+            <h3>The road to v0.1.0</h3>
+            <ul class="timeline">
+              <li class="done"><strong>Release candidates 1 to 4</strong><span>Lab and Grafana Cloud testing, docs checked against every command's help</span></li>
+              <li class="done"><strong>Clean-machine installs</strong><span>Fresh macOS and Linux, signatures and checksums verified</span></li>
+              <li class="now"><strong>v0.1.0 stable</strong><span>Signed, reproducible, and installed with one command</span></li>
+            </ul>
+          </div>
+          <div class="card c-teal">
+            <h3>In v0.1.0</h3>
+            <ul class="checklist" style="grid-template-columns:1fr">
+              <li><code>init</code>, <code>scan</code>, <code>report</code>, <code>why</code></li>
+              <li><code>propose</code> for four pipeline formats</li>
+              <li><code>check</code> and owner confirmations</li>
+              <li>The savings ledger: measured, not estimated</li>
+              <li>Grafana OSS and Grafana Cloud</li>
+            </ul>
+          </div>
+          <div class="card c-violet">
+            <h3>Coming next</h3>
+            <ul class="checklist next" style="grid-template-columns:1fr">
+              <li><code>tvt serve</code>: scheduled scans and trend history</li>
+              <li>Cost by team or service</li>
+              <li>New waste flagged within a day of a release</li>
+              <li>Traces, and more log and metric backends</li>
+            </ul>
+            <p class="note"><a href="https://github.com/opsmastery/tvt/blob/main/docs/ROADMAP.md">The roadmap</a> has the detail. Tags ending in <code>-rc</code> are pre-releases; plain version tags are stable.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="suite" class="alt" aria-labelledby="suite-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">The OpsMastery Labs suite</span>
+          <h2 id="suite-h">One family of tools for observability cost and quality</h2>
+          <p class="intro">tvt is the first of a set of open-source tools from OpsMastery Labs. They share one CLI shape, one report format and one rule: every number traces back to evidence.</p>
+        </div>
+        <div class="suite">
+          <article class="tool current">
+            <div class="top"><img src="/assets/tvt/brand/favicon.svg" alt="" width="44" height="44"><span class="status live">v0.1.0</span></div>
+            <h3>Telemetry Value Tracker<small>tvt</small></h3>
+            <p>Finds the metrics, labels and log streams nobody reads, and cuts them with a reviewed pull request.</p>
+            <a class="more" href="#install">Install tvt</a>
+          </article>
+          <article class="tool">
+            <div class="top"><img src="/assets/tools/fcr-mark.svg" alt="" width="44" height="44"><span class="status planned">Planned</span></div>
+            <h3>FOCUS Cost Receiver<small>fcr</small></h3>
+            <p>Turns billing data in the FinOps FOCUS format into OpenTelemetry or Prometheus metrics, so spend sits next to usage. Part of the tvt family: it lets tvt report savings in billed dollars.</p>
+          </article>
+          <article class="tool">
+            <div class="top"><img src="/assets/tools/irb-mark.svg" alt="" width="44" height="44"><span class="status dev">In development</span></div>
+            <h3>Incident Replay Bench<small>irb</small></h3>
+            <p>Replays real past incidents against any AI SRE agent and scores how well it finds the root cause: accuracy, evidence, speed, cost and safety.</p>
+          </article>
+          <article class="tool">
+            <div class="top"><img src="/assets/tools/omk-mark.svg" alt="" width="44" height="44"><span class="status dev">In development</span></div>
+            <h3>Observability Migration Kit<small>omk</small></h3>
+            <p>Moves dashboards, monitors and SLOs out of a vendor into open formats, skips what nobody uses, and proves the alerts still fire the same.</p>
+          </article>
+        </div>
+        <p class="note">Want early access to a tool that isn't public yet? <a href="https://github.com/opsmastery/tvt/discussions">Say so in Discussions</a> or <a href="https://www.linkedin.com/in/jason-s-vance/">reach out on LinkedIn</a>.</p>
+      </div>
+    </section>
+
+    <section id="start" aria-labelledby="start-h">
+      <div class="wrap">
+        <div class="cta">
+          <h2 id="start-h">Find out what your telemetry is worth</h2>
+          <p>Point tvt at a Grafana stack, read the report, and decide for yourself. Nothing changes until you merge a pull request.</p>
+          <div class="actions">
+            <a class="btn primary" href="#install">Install tvt</a>
+            <a class="btn ghost" href="https://github.com/opsmastery/tvt/releases">Releases</a>
+            <a class="btn ghost" href="https://github.com/opsmastery/tvt/issues/new/choose">Open an issue</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact alt" aria-labelledby="contact-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Contact</span>
+          <h2 id="contact-h">Talk to us</h2>
+          <p class="intro">Questions, bugs and ideas belong in the open, where others can find the answer too.</p>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>Questions and ideas</h3><p><a href="https://github.com/opsmastery/tvt/discussions">GitHub Discussions</a>: ask how to fit tvt to your stack, or suggest what it should read next.</p></div>
+          <div class="card c-teal"><h3>Bugs</h3><p><a href="https://github.com/opsmastery/tvt/issues/new/choose">Open an issue</a> with your tvt version, the command you ran and what you saw.</p></div>
+          <div class="card c-violet"><h3>Security</h3><p>Please don't open a public issue. Report vulnerabilities privately as described in the <a href="https://github.com/opsmastery/tvt/security/policy">security policy</a>.</p></div>
+          <div class="card c-green"><h3>Work with the maintainer</h3><p>Want help applying tvt to your observability stack? <a href="https://www.opsmasterysummit.com/book">Book time with Jason Vance</a>, or <a href="https://www.linkedin.com/in/jason-s-vance/">reach out on LinkedIn</a>.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div class="labs">
+          <img class="logo-dark" src="/assets/brand/opsmastery-labs-logo-dark.svg" alt="OpsMastery Labs" width="146" height="36">
+          <img class="logo-light" src="/assets/brand/opsmastery-labs-logo-light.svg" alt="OpsMastery Labs" width="146" height="36">
+          <p>Open-source tools for observability cost and quality. tvt is open source under the <a href="https://github.com/opsmastery/tvt/blob/main/LICENSE">Apache License 2.0</a>.</p>
+        </div>
+        <div>
+          <h4>tvt</h4>
+          <ul>
+            <li><a href="#install">Install</a></li>
+            <li><a href="https://github.com/opsmastery/tvt/tree/main/docs">Docs</a></li>
+            <li><a href="https://github.com/opsmastery/tvt/releases">Releases</a></li>
+            <li><a href="https://github.com/opsmastery/tvt/blob/main/docs/ROADMAP.md">Roadmap</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Labs suite</h4>
+          <ul>
+            <li><a href="#suite">FOCUS Cost Receiver</a></li>
+            <li><a href="#suite">Incident Replay Bench</a></li>
+            <li><a href="#suite">Observability Migration Kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://github.com/opsmastery">GitHub</a></li>
+            <li><a href="https://github.com/opsmastery/tvt/discussions">Discussions</a></li>
+            <li><a href="https://github.com/opsmastery/tvt/security/policy">Security</a></li>
+            <li><a href="https://www.linkedin.com/in/jason-s-vance/">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <span>OpsMastery Labs · 30 E Broadway, Suite 203 #1324 · Salt Lake City, UT 84111</span>
+        <span>This site sets no cookies and runs no analytics or trackers.</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement, buttons = document.querySelectorAll(".theme button");
+      function show(t) { buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === t)); }); }
+      show(root.dataset.theme);
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          root.dataset.theme = b.dataset.set; show(b.dataset.set);
+          try { localStorage.setItem("labs-theme", b.dataset.set); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
