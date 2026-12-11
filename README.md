@@ -7,9 +7,11 @@ Plain HTML and CSS, no build step and no trackers. Pages deploys from the `main`
 | Path | What |
 | --- | --- |
 | `index.html` | The Labs home page: the tool suite, principles, about and contact |
+| `irb/index.html` | The irb product page |
 | `tvt/index.html` | The tvt product page (moved here from tvt.opsmastery.dev) |
 | `404.html` | Not-found page |
 | `assets/style.css` | Styles for every page (the OpsMastery Labs palette is at the top) |
+| `assets/irb/` | irb page images, demo video, report screenshot, logos and social card |
 | `assets/tvt/` | tvt page images, demo video, report screenshots, logos and social card |
 | `assets/brand/` | OpsMastery Labs logos, mark and avatar |
 | `assets/tools/` | The mark of each Labs tool (tvt, fcr, irb, omk) |
