@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>omk: Observability Migration Kit · OpsMastery Labs</title>
+  <meta name="description" content="omk moves dashboards, monitors and SLOs out of a vendor into Prometheus rules, Perses or Grafana dashboards and OpenSLO, grades every translation, and replays old and new alerts to check they behave the same. Open source and read-only.">
+  <link rel="canonical" href="https://opsmastery.dev/omk/">
+  <meta name="theme-color" content="#0b1222">
+  <link rel="icon" href="/assets/omk/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script>try{var t=localStorage.getItem("labs-theme");if(t==="light"||t==="auto"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpsMastery Labs">
+  <meta property="og:title" content="omk: Observability Migration Kit">
+  <meta property="og:description" content="Move your dashboards and monitors to open formats. Check they behave the same.">
+  <meta property="og:url" content="https://opsmastery.dev/omk/">
+  <meta property="og:image" content="https://opsmastery.dev/assets/omk/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "omk (Observability Migration Kit)",
+    "softwareVersion": "0.1.0-rc.1",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Linux, macOS",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "url": "https://opsmastery.dev/omk/",
+    "downloadUrl": "https://github.com/opsmastery/migration-kit/releases/tag/v0.1.0-rc.1",
+    "codeRepository": "https://github.com/opsmastery/migration-kit",
+    "publisher": { "@type": "Organization", "name": "OpsMastery Labs", "url": "https://opsmastery.dev/" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="announce"><span class="tag">New</span>omk v0.1.0-rc.1 is out<span class="long">: move Datadog monitors, dashboards and SLOs to open formats and check the result</span>. <a href="#install">Install it</a></div>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="/omk/">
+        <img class="logo-dark" src="/assets/omk/brand/omk-logo-dark.svg" alt="omk" width="98" height="32"><img class="logo-light" src="/assets/omk/brand/omk-logo-light.svg" alt="omk" width="98" height="32">
+        <span class="by">an open-source tool by<strong>OpsMastery Labs</strong></span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li class="hide-sm"><a href="/">Labs</a></li>
+          <li class="hide-sm"><a href="#how">How it works</a></li>
+          <li class="hide-sm"><a href="#safety">Safety</a></li>
+          <li class="hide-sm"><a href="https://github.com/opsmastery/migration-kit/tree/main/docs/guides">Docs</a></li>
+          <li><a href="https://github.com/opsmastery/migration-kit">GitHub</a></li>
+          <li><a class="nav-cta" href="#install">Install</a></li>
+        </ul>
+      </nav>
+      <div class="theme" role="group" aria-label="Color theme">
+        <button type="button" data-set="dark">Dark</button><button type="button" data-set="light">Light</button><button type="button" data-set="auto">Auto</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero-band">
+      <div class="wrap hero">
+        <a class="badge" href="#status"><span class="pill">v0.1.0-rc.1</span>Release candidate, open source</a>
+        <h1>Move your dashboards and monitors. <span class="grad-text">Check they behave the same.</span></h1>
+        <p class="lead">omk reads dashboards, monitors and SLOs out of a vendor and translates them to Prometheus rules, Perses or Grafana dashboards and OpenSLO. Every asset gets a fidelity grade and a plain note on anything that changed meaning. Then it replays old and new alerts over the same window, so a person can decide when to cut over.</p>
+        <div class="actions">
+          <a class="btn primary" href="#install">Get started</a>
+          <a class="btn ghost" href="https://github.com/opsmastery/migration-kit">View on GitHub</a>
+        </div>
+        <div><code class="install-line"><span class="p">$</span> opsmk translate -i testdata/datadog/snapshot.json -o out</code></div>
+        <ul class="proof" aria-label="Release facts">
+          <li>Apache 2.0</li>
+          <li>Cosign-signed releases</li>
+          <li>Read-only against the vendor</li>
+          <li>Linux and macOS</li>
+          <li>Translates offline</li>
+        </ul>
+        <div class="tiles" aria-label="What omk promises">
+          <div class="tile c-cyan"><div class="label">Your vendor account</div><div class="value">Read-only</div></div>
+          <div class="tile c-teal"><div class="label">Every translation</div><div class="value">Graded, with notes</div></div>
+          <div class="tile c-violet"><div class="label">Cutover</div><div class="value">A person decides</div></div>
+        </div>
+        <figure class="shot demo">
+          <div class="frame">
+            <video autoplay muted loop playsinline preload="metadata" width="1280" height="720" poster="/assets/omk/omk-demo-poster.jpg" aria-label="Terminal recording: opsmk assess sizes a synthetic Datadog estate of 240 monitors, opsmk translate writes Prometheus rules with 90 percent translated automatically and 24 manual, dashboards are translated to Perses and Grafana, and opsmk check passes the output.">
+              <source src="/assets/omk/omk-demo.mp4" type="video/mp4">
+              <img src="/assets/omk/omk-demo.gif" width="1280" height="720" alt="Terminal recording of opsmk assess, translate and check on a synthetic Datadog estate.">
+            </video>
+          </div>
+          <figcaption>opsmk v0.1.0-rc.1 (the signed release build) on the synthetic Datadog estate in the repository. Real output, not sped up. Some lines are trimmed to fit. No vendor account was used.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">How it works</span>
+          <h2 id="how-h">Extract, prune, translate, verify, review</h2>
+          <p class="intro">One binary, run from a laptop or a CI job. Nothing to host.</p>
+        </div>
+        <ol class="steps">
+          <li><strong>Extract</strong> <code>opsmk extract</code> reads dashboards, monitors and SLOs through the vendor's documented read APIs into a local snapshot file. Credentials come from the environment, never from flags.</li>
+          <li><strong>Prune</strong> <code>opsmk prune</code> marks assets nobody uses for retirement, from a usage CSV such as the one <code>tvt usage</code> writes. No evidence, no retirement.</li>
+          <li><strong>Translate</strong> <code>opsmk translate</code> parses each query into a syntax tree and rebuilds it in PromQL, writing Prometheus rules, Perses or Grafana dashboards and OpenSLO files. Anything it cannot translate safely gets no rule and is listed for a person.</li>
+          <li><strong>Verify</strong> <code>opsmk collector-config</code> writes a dual-write Collector config. <code>opsmk parity</code> then checks both backends hold the same data, and that old and new alerts and panels agree over the same window.</li>
+          <li><strong>Review</strong> <code>opsmk check</code> runs offline in CI over the migration repo, and the result goes in as a pull request. Humans choose the cutover date.</li>
+        </ol>
+        <p class="note">Start with <code>opsmk assess</code> to size the work and estimate the hours before you translate anything.</p>
+      </div>
+    </section>
+
+    <section id="see" class="alt" aria-labelledby="see-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">See it work</span>
+          <h2 id="see-h">Every asset gets a grade and a reason</h2>
+          <p class="intro">From the synthetic Datadog estate in the repository: 240 generated monitors. Nothing in it is real customer data.</p>
+        </div>
+        <figure class="shot wide">
+          <div class="frame">
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="/assets/omk/omk-fidelity-report.png" width="1400" height="780" loading="lazy" alt="The omk fidelity report: 90 percent translated automatically, 240 assets, 0 exact, 216 approximate, 24 manual, 0 retire, then the most common note codes such as QUERY_PARSED_UNVERIFIED and METRIC_NAME_UNMAPPED.">
+          </div>
+          <figcaption>The offline fidelity report, one HTML file. Nothing is graded exact here: omk only grades a translation exact when a fixture proves it.</figcaption>
+        </figure>
+        <div class="views">
+          <figure>
+            <h3>Assess</h3>
+<pre class="term"><code>$ opsmk assess -i snapshot.json
+Estate: 240 datadog assets
+ kind    total exact approx manual
+ monitor   240     0    216     24
+Translated automatically: 90%
+Metric names: 11 with no mapping
+Effort estimate: 78.0 hours
+ Review approximate 216 x 0.25 h
+ Rebuild manual      24 x 1.00 h</code></pre>
+            <figcaption>The effort model is a starting point, not a measurement. Output trimmed to fit.</figcaption>
+          </figure>
+          <figure>
+            <h3>Left for a person</h3>
+<pre class="term"><code># Not translated (manual):
+# - datadog monitor 100007
+#   query: avg(last_4h):anomalies(
+#     avg:system.cpu.user{env:prod},
+#     'basic', 2) >= 1
+#   notes: UNSUPPORTED_FUNCTION
+# - datadog monitor 100015
+#   query: max(next_1d):forecast(...)
+#   notes: FORECAST_WINDOW</code></pre>
+            <figcaption>The top of the generated rule file. Output trimmed to fit.</figcaption>
+          </figure>
+          <figure>
+            <h3>The CI check</h3>
+<pre class="term"><code>$ opsmk check out
+opsmk check out: OK
+  240 assets, 288 rules,
+  0 dashboard files,
+  0 SLO files,
+  0 parity results;
+  0 errors, 0 warnings</code></pre>
+            <figcaption>Offline: it reads files only, with no network or credentials.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="outputs" aria-labelledby="outputs-h">
+      <div class="wrap two">
+        <div>
+          <span class="kicker">Sources and targets</span>
+          <h2 id="outputs-h">Open formats out, no favorite backend</h2>
+          <p class="intro">omk has no backend of its own and doesn't favor any vendor.</p>
+          <h3>Reads</h3>
+          <ul class="pill-row"><li>Datadog monitors</li><li>Datadog dashboards</li><li>Datadog metric SLOs</li></ul>
+          <h3>Writes</h3>
+          <ul class="pill-row"><li>Prometheus alerting rules</li><li>Perses dashboards</li><li>Grafana dashboards</li><li>OpenSLO v1</li><li>OpenTelemetry Collector config</li></ul>
+          <p class="note">Datadog is the only source today. More are on the roadmap in the repository's docs.</p>
+        </div>
+        <div>
+          <span class="kicker">Parity</span>
+          <h2>Checks you can read</h2>
+          <p class="intro">An alert passes when every old firing has a new one starting within 5 minutes, and extra new firings are at most 10% of the old ones. A panel passes when the median relative difference is under 5%. If there is not enough data, the result is "unproven", never a pass.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety" class="alt" aria-labelledby="safety-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Safety</span>
+          <h2 id="safety-h">Built so it can't hurt the estate it reads</h2>
+          <p class="intro">Migrations touch the things that wake people up. omk is designed around that.</p>
+        </div>
+        <div class="grid five">
+          <div class="card"><h3>Read-only</h3><p>omk reads from the vendor and writes files. It never changes your vendor account, and the only thing it writes to your open backend is the canary samples of an ingest check you ask for.</p></div>
+          <div class="card c-violet"><h3>Never silent</h3><p>Every non-exact asset carries a note. A monitor that can't be translated safely gets no rule, and a dashboard is graded by its worst panel.</p></div>
+          <div class="card c-teal"><h3>Keys stay put</h3><p>Credentials come from the environment. Requests go only to the vendor's own hosts, and a redirect to another host does not carry your keys.</p></div>
+          <div class="card c-green"><h3>Deterministic</h3><p>The same snapshot gives the same bytes. A re-run replaces only files omk recorded writing, and never writes through a symlink.</p></div>
+          <div class="card c-indigo"><h3>Signed releases</h3><p>Checksums are signed with keyless cosign, each archive has an SBOM, and CI pins its actions to commit hashes.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" aria-labelledby="install-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Install</span>
+          <h2 id="install-h">Download, verify, run</h2>
+          <p class="intro">Archives for Linux and macOS, amd64 and arm64, from the <a href="https://github.com/opsmastery/migration-kit/releases/tag/v0.1.0-rc.1">v0.1.0-rc.1 release</a>. The command is <code>opsmk</code>; omk is the project's short name.</p>
+        </div>
+<pre><code># macOS on Apple silicon; pick your platform's archive
+curl -fsSLO https://github.com/opsmastery/migration-kit/releases/download/v0.1.0-rc.1/opsmk_0.1.0-rc.1_darwin_arm64.tar.gz
+curl -fsSLO https://github.com/opsmastery/migration-kit/releases/download/v0.1.0-rc.1/checksums.txt
+shasum -a 256 --ignore-missing -c checksums.txt
+tar -xzf opsmk_0.1.0-rc.1_darwin_arm64.tar.gz opsmk
+./opsmk --version</code></pre>
+        <p class="note">To check the signature on <code>checksums.txt</code>, download <code>checksums.txt.pem</code> and <code>checksums.txt.sig</code> too and run <code>cosign verify-blob</code> with the identity in the <a href="https://github.com/opsmastery/migration-kit/blob/main/docs/guides/getting-started.md">install guide</a>. On Linux use <code>sha256sum</code> in place of <code>shasum -a 256</code>.</p>
+        <p class="note">From source with Go 1.26 or later: clone the repository and run <code>make build</code> for <code>bin/opsmk</code>. Then try it without a vendor account:</p>
+<pre><code>opsmk assess -i testdata/datadog/snapshot.json
+opsmk translate -i testdata/datadog/snapshot.json -o out
+open out/report/fidelity.html</code></pre>
+      </div>
+    </section>
+
+    <section id="status" class="alt" aria-labelledby="status-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Project status</span>
+          <h2 id="status-h">A release candidate, validated on a lab</h2>
+          <p class="intro">v0.1.0-rc.1 was tested against a lab Datadog account: 88% of the seeded estate translated as exact or approximate, against a 70% gate. It has not been run on a production estate yet. Treat grades and parity results as a review aid, not a guarantee.</p>
+        </div>
+        <div class="release">
+          <div class="card c-teal">
+            <h3>In v0.1.0-rc.1</h3>
+            <ul class="checklist" style="grid-template-columns:1fr">
+              <li><code>extract</code>, <code>assess</code>, <code>prune</code></li>
+              <li><code>translate</code> to Prometheus, Perses, Grafana and OpenSLO</li>
+              <li><code>collector-config</code> for dual-write</li>
+              <li><code>parity ingest</code>, <code>alerts</code> and <code>panels</code></li>
+              <li><code>check</code> and a GitHub Action</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Known gaps</h3>
+            <ul class="checklist" style="grid-template-columns:1fr">
+              <li>Datadog is the only source</li>
+              <li>Anomaly, outlier and forecast monitors are graded manual</li>
+              <li>Log and trace-analytics monitors are graded manual</li>
+              <li>Monitor and time-slice SLOs are graded manual</li>
+              <li>Notification routes are counted and skipped</li>
+              <li>SLO parity is not built yet</li>
+              <li>Tested on a lab, not a production estate</li>
+            </ul>
+          </div>
+          <div class="card c-violet">
+            <h3>Coming next</h3>
+            <ul class="checklist next" style="grid-template-columns:1fr">
+              <li>More sources, such as New Relic and Splunk</li>
+              <li>Alertmanager routes</li>
+              <li>SLO parity</li>
+            </ul>
+            <p class="note">The <a href="https://github.com/opsmastery/migration-kit/blob/main/CHANGELOG.md">changelog</a> records every change. Tags ending in <code>-rc.N</code> are pre-releases.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" aria-labelledby="start-h">
+      <div class="wrap">
+        <div class="cta">
+          <h2 id="start-h">See what your estate would take</h2>
+          <p>Extract a snapshot, run <code>opsmk assess</code>, and read the hours before you commit to anything.</p>
+          <div class="actions">
+            <a class="btn primary" href="#install">Install omk</a>
+            <a class="btn ghost" href="https://github.com/opsmastery/migration-kit/tree/main/docs/guides">Read the guides</a>
+            <a class="btn ghost" href="https://github.com/opsmastery/migration-kit/issues/new/choose">Open an issue</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact alt" aria-labelledby="contact-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Contact</span>
+          <h2 id="contact-h">Talk to us</h2>
+          <p class="intro">Questions, bugs and ideas belong in the open, where others can find the answer too.</p>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>Bugs and ideas</h3><p><a href="https://github.com/opsmastery/migration-kit/issues/new/choose">Open an issue</a> with your opsmk version, the command you ran and what you saw. Use synthetic data in reports.</p></div>
+          <div class="card c-teal"><h3>Contribute</h3><p>Read <a href="https://github.com/opsmastery/migration-kit/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>. Mapping packs and conformance cases are good places to start.</p></div>
+          <div class="card c-violet"><h3>Security</h3><p>Please don't open a public issue. Report vulnerabilities privately as described in the <a href="https://github.com/opsmastery/migration-kit/security/policy">security policy</a>.</p></div>
+          <div class="card c-green"><h3>Work with the maintainer</h3><p>Want help planning a migration? <a href="https://www.opsmasterysummit.com/book">Book time with Jason Vance</a>, or <a href="https://www.linkedin.com/in/jason-s-vance/">reach out on LinkedIn</a>.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div class="labs">
+          <img class="logo-dark" src="/assets/brand/opsmastery-labs-logo-dark.svg" alt="OpsMastery Labs" width="146" height="36">
+          <img class="logo-light" src="/assets/brand/opsmastery-labs-logo-light.svg" alt="OpsMastery Labs" width="146" height="36">
+          <p>Open-source tools for observability cost and quality. omk is open source under the <a href="https://github.com/opsmastery/migration-kit/blob/main/LICENSE">Apache License 2.0</a>.</p>
+        </div>
+        <div>
+          <h4>omk</h4>
+          <ul>
+            <li><a href="#install">Install</a></li>
+            <li><a href="https://github.com/opsmastery/migration-kit/tree/main/docs/guides">Docs</a></li>
+            <li><a href="https://github.com/opsmastery/migration-kit/blob/main/CHANGELOG.md">Changelog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Labs tools</h4>
+          <ul>
+            <li><a href="/tvt/">Telemetry Value Tracker</a></li>
+            <li><a href="/">All tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://github.com/opsmastery">GitHub</a></li>
+            <li><a href="https://github.com/opsmastery/migration-kit/security/policy">Security</a></li>
+            <li><a href="https://www.linkedin.com/in/jason-s-vance/">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <span>OpsMastery Labs · 30 E Broadway, Suite 203 #1324 · Salt Lake City, UT 84111</span>
+        <span>This site sets no cookies and runs no analytics or trackers.</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement, buttons = document.querySelectorAll(".theme button");
+      function show(t) { buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === t)); }); }
+      show(root.dataset.theme);
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          root.dataset.theme = b.dataset.set; show(b.dataset.set);
+          try { localStorage.setItem("labs-theme", b.dataset.set); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
