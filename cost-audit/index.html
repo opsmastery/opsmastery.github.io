@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Observability cost audit · OpsMastery Labs</title>
+  <meta name="description" content="A fixed-scope review of your observability bill that finds telemetry you pay for and never read, and what to change first.">
+  <link rel="canonical" href="https://opsmastery.dev/cost-audit/">
+  <meta name="theme-color" content="#0b1222">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script>try{var t=localStorage.getItem("labs-theme");if(t==="light"||t==="auto"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpsMastery Labs">
+  <meta property="og:title" content="Observability cost audit">
+  <meta property="og:description" content="A fixed-scope review of what your observability platform costs and why.">
+  <meta property="og:url" content="https://opsmastery.dev/cost-audit/">
+  <meta property="og:image" content="https://opsmastery.dev/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img class="logo-dark" src="/assets/brand/opsmastery-labs-logo-dark.svg" alt="OpsMastery Labs" width="146" height="36">
+        <img class="logo-light" src="/assets/brand/opsmastery-labs-logo-light.svg" alt="OpsMastery Labs" width="146" height="36">
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li class="hide-sm"><a href="/#tools">Tools</a></li>
+          <li class="hide-sm"><a href="/#principles">Principles</a></li>
+          <li class="hide-sm"><a href="/#about">About</a></li>
+          <li><a href="https://github.com/opsmastery">GitHub</a></li>
+          <li><a class="nav-cta" href="/tvt/#install">Try tvt</a></li>
+        </ul>
+      </nav>
+      <div class="theme" role="group" aria-label="Color theme">
+        <button type="button" data-set="dark">Dark</button><button type="button" data-set="light">Light</button><button type="button" data-set="auto">Auto</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero-band">
+      <div class="wrap hero">
+        <span class="kicker">Consulting</span>
+        <h1>Observability cost audit</h1>
+        <p class="lead">A fixed-scope review of what your observability platform costs and why. I find the metrics, labels and log streams nobody reads, rank the changes by savings and risk, and hand you a plan your team can run.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://www.opsmasterysummit.com/book">Book a conversation</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="how" class="alt" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">How it works</span>
+          <h2 id="how-h">Three steps</h2>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>1. Read the bill</h3><p>We go through your invoice or usage export together and sort spend by signal: metrics, logs, traces and the seats and add-ons around them.</p></div>
+          <div class="card c-teal"><h3>2. Find what nobody reads</h3><p>I run tvt against a copy of your data, or review an export, to find series, labels and streams that no dashboard, alert or query touches.</p></div>
+          <div class="card c-violet"><h3>3. Rank the changes</h3><p>You get a short list ordered by savings and risk, with the least lossy pipeline change for each: Prometheus, Alloy, the OpenTelemetry Collector or Fluent Bit.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fit" aria-labelledby="fit-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Good fit</span>
+          <h2 id="fit-h">Who it helps and what you keep</h2>
+        </div>
+        <div class="grid">
+          <div class="card c-indigo"><h3>Who it helps</h3><p>Platform, SRE and observability leads who own a telemetry bill that keeps growing, especially ahead of a contract renewal or a migration decision.</p></div>
+          <div class="card c-green"><h3>What you keep</h3><p>The findings and the plan belong to you. The tools I use are open source, so your team can repeat the work without me.</p></div>
+          <div class="card"><h3>Scope and terms</h3><p>Fixed scope, agreed in writing before work starts, under a mutual NDA when you need one. Ask and I will send the details.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" aria-labelledby="start-h">
+      <div class="wrap">
+        <div class="cta">
+          <h2 id="start-h">Want to try it yourself first?</h2>
+          <p>Run tvt on your own stack. It is free under the Apache License 2.0. Or join the Cloud waitlist for the hosted version.</p>
+          <div class="actions">
+            <a class="btn primary" href="/tvt/#install">Install tvt</a>
+            <a class="btn ghost" href="/cloud/">Cloud waitlist</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div class="labs">
+          <img class="logo-dark" src="/assets/brand/opsmastery-labs-logo-dark.svg" alt="OpsMastery Labs" width="146" height="36">
+          <img class="logo-light" src="/assets/brand/opsmastery-labs-logo-light.svg" alt="OpsMastery Labs" width="146" height="36">
+          <p>Open-source tools for observability cost and quality. Tools are open source under the Apache License 2.0.</p>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="/tvt/">Telemetry Value Tracker</a></li>
+            <li><a href="/#tools">FOCUS Cost Receiver</a></li>
+            <li><a href="/irb/">Incident Replay Bench</a></li>
+            <li><a href="/omk/">Observability Migration Kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>OpsMastery</h4>
+          <ul>
+            <li><a href="https://www.opsmasterysummit.com/">OpsMastery Summit</a></li>
+            <li><a href="https://www.opsmasterysummit.com/book">Book time</a></li>
+            <li><a href="mailto:hello@opsmastery.dev">Email</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://github.com/opsmastery">GitHub</a></li>
+            <li><a href="https://github.com/opsmastery/tvt/discussions">Discussions</a></li>
+            <li><a href="mailto:security@opsmastery.dev">Security</a></li>
+            <li><a href="https://www.linkedin.com/in/jason-s-vance/">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <span>OpsMastery Labs · 30 E Broadway, Suite 203 #1324 · Salt Lake City, UT 84111</span>
+        <span>This site sets no cookies and runs no analytics or trackers.</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement, buttons = document.querySelectorAll(".theme button");
+      function show(t) { buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === t)); }); }
+      show(root.dataset.theme);
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          root.dataset.theme = b.dataset.set; show(b.dataset.set);
+          try { localStorage.setItem("labs-theme", b.dataset.set); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
