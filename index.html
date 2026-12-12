@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpsMastery Labs: open-source tools for observability cost and quality</title>
-  <meta name="description" content="OpsMastery Labs builds open-source tools for observability cost and quality: tvt finds the telemetry nobody reads, with a migration kit for leaving a vendor, an incident replay bench and a FOCUS cost receiver alongside it.">
+  <meta name="description" content="OpsMastery Labs builds open-source tools for observability cost and quality: tvt finds the telemetry nobody reads, with a migration kit for leaving a vendor, an incident replay bench for AI SRE agents and a FOCUS cost receiver alongside it.">
   <link rel="canonical" href="https://opsmastery.dev/">
   <meta name="theme-color" content="#0b1222">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -33,7 +33,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="announce"><span class="tag">New</span>omk v0.1.0-rc.1 is out<span class="long">: move Datadog monitors, dashboards and SLOs to open formats and check the result</span>. <a href="/omk/">See omk</a></div>
+  <div class="announce"><span class="tag">New</span>omk and irb are open source<span class="long">: move a vendor's dashboards and monitors to open formats, or score an AI SRE agent on real incidents</span>. <a href="/omk/">See omk</a> or <a href="/irb/">irb</a></div>
   <header class="site">
     <div class="wrap">
       <a class="brand" href="/">
@@ -95,9 +95,10 @@
             <p>Turns billing data in the FinOps FOCUS format into OpenTelemetry or Prometheus metrics, so spend sits next to usage in the dashboards you already have. Part of the tvt family: it lets tvt report savings in billed dollars.</p>
           </article>
           <article class="tool">
-            <div class="top"><img src="/assets/tools/irb-mark.svg" alt="" width="44" height="44"><span class="status dev">In development</span></div>
+            <div class="top"><img src="/assets/tools/irb-mark.svg" alt="" width="44" height="44"><span class="status dev">Pre-alpha</span></div>
             <h3>Incident Replay Bench<small>irb</small></h3>
             <p>Replays real past incidents against any AI SRE agent and scores how well it finds the root cause: accuracy, evidence, speed, cost and safety. Compare agents on your incidents, not their demos.</p>
+            <div class="links"><a class="more" href="/irb/">Website</a><a class="more" href="https://github.com/opsmastery/Incident-Replay-Bench">GitHub</a></div>
           </article>
           <article class="tool">
             <div class="top"><img src="/assets/tools/omk-mark.svg" alt="" width="44" height="44"><span class="status dev">v0.1.0-rc.1</span></div>
@@ -167,7 +168,7 @@
           <ul>
             <li><a href="/tvt/">Telemetry Value Tracker</a></li>
             <li><a href="#tools">FOCUS Cost Receiver</a></li>
-            <li><a href="#tools">Incident Replay Bench</a></li>
+            <li><a href="/irb/">Incident Replay Bench</a></li>
             <li><a href="/omk/">Observability Migration Kit</a></li>
           </ul>
         </div>

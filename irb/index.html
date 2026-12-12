@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>irb: Incident Replay Bench · OpsMastery Labs</title>
+  <meta name="description" content="irb replays real past incidents against any AI SRE agent and scores how well it finds the root cause: accuracy, evidence, speed, cost and safety. Open source, replay only, with a sealed answer key.">
+  <link rel="canonical" href="https://opsmastery.dev/irb/">
+  <meta name="theme-color" content="#0b1222">
+  <link rel="icon" href="/assets/irb/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script>try{var t=localStorage.getItem("labs-theme");if(t==="light"||t==="auto"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpsMastery Labs">
+  <meta property="og:title" content="irb: Incident Replay Bench">
+  <meta property="og:description" content="Replay real incidents. Score the AI SRE agent.">
+  <meta property="og:url" content="https://opsmastery.dev/irb/">
+  <meta property="og:image" content="https://opsmastery.dev/assets/irb/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "irb (Incident Replay Bench)",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Linux, macOS",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "url": "https://opsmastery.dev/irb/",
+    "codeRepository": "https://github.com/opsmastery/Incident-Replay-Bench",
+    "publisher": { "@type": "Organization", "name": "OpsMastery Labs", "url": "https://opsmastery.dev/" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="announce"><span class="tag">New</span>irb is open source<span class="long">: replay real incidents against an AI SRE agent and score the root cause</span>. <a href="#install">Try it</a></div>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="/irb/">
+        <img class="logo-dark" src="/assets/irb/brand/irb-logo-dark.svg" alt="irb" width="79" height="32"><img class="logo-light" src="/assets/irb/brand/irb-logo-light.svg" alt="irb" width="79" height="32">
+        <span class="by">an open-source tool by<strong>OpsMastery Labs</strong></span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li class="hide-sm"><a href="/">Labs</a></li>
+          <li class="hide-sm"><a href="#how">How it works</a></li>
+          <li class="hide-sm"><a href="#safety">Trust</a></li>
+          <li class="hide-sm"><a href="https://github.com/opsmastery/Incident-Replay-Bench/tree/main/docs">Docs</a></li>
+          <li><a href="https://github.com/opsmastery/Incident-Replay-Bench">GitHub</a></li>
+          <li><a class="nav-cta" href="#install">Install</a></li>
+        </ul>
+      </nav>
+      <div class="theme" role="group" aria-label="Color theme">
+        <button type="button" data-set="dark">Dark</button><button type="button" data-set="light">Light</button><button type="button" data-set="auto">Auto</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero-band">
+      <div class="wrap hero">
+        <a class="badge" href="#status"><span class="pill">Pre-alpha</span>Open source, early</a>
+        <h1>Replay real incidents. <span class="grad-text">Score the AI SRE agent.</span></h1>
+        <p class="lead">irb freezes a past incident into a pack: telemetry, topology, changes, the alert that fired and a sealed answer key. It serves that frozen world to an agent through mock MCP tools on a simulated clock, then grades root-cause accuracy, evidence, speed, cost and safety across several runs. Compare agents on incidents, not on their demos.</p>
+        <div class="actions">
+          <a class="btn primary" href="#install">Get started</a>
+          <a class="btn ghost" href="https://github.com/opsmastery/Incident-Replay-Bench">View on GitHub</a>
+        </div>
+        <div><code class="install-line"><span class="p">$</span> bench run --pack example-checkout-latency --agent mcp-command --config examples/scripted-run.yaml --runs 3</code></div>
+        <ul class="proof" aria-label="What irb promises">
+          <li>Apache 2.0</li>
+          <li>Replay only</li>
+          <li>Sealed answer key</li>
+          <li>Free scripted baseline</li>
+          <li>Nothing to host</li>
+        </ul>
+        <div class="tiles" aria-label="What irb promises">
+          <div class="tile c-cyan"><div class="label">Live systems</div><div class="value">Never touched</div></div>
+          <div class="tile c-teal"><div class="label">The answer key</div><div class="value">Sealed</div></div>
+          <div class="tile c-violet"><div class="label">Several runs</div><div class="value">pass^k, not best-of</div></div>
+        </div>
+        <figure class="shot demo">
+          <div class="frame">
+            <video autoplay muted loop playsinline preload="metadata" width="1280" height="720" poster="/assets/irb/irb-demo-poster.jpg" aria-label="Terminal recording: bench pack info on a synthetic pack, three replays of it against a free scripted agent, three replays of a pack with a planted red herring, then bench compare showing 3 of 3 correct on the first pack and 0 of 3 on the second.">
+              <source src="/assets/irb/irb-demo.mp4" type="video/mp4">
+              <img src="/assets/irb/irb-demo.gif" width="1280" height="720" alt="Terminal recording of bench pack info, bench run on two synthetic packs, and bench compare.">
+            </video>
+          </div>
+          <figcaption>irb v0.0.1 on its two synthetic example packs, with the free scripted agent. Real output, recorded in one take and not sped up. The server's log lines are hidden and long lines are trimmed to 110 columns.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">How it works</span>
+          <h2 id="how-h">Pack, serve, run, score</h2>
+          <p class="intro">Everything runs on your machine. Nothing is hosted and no agent is bundled.</p>
+        </div>
+        <ol class="steps">
+          <li><strong>Pack</strong> An incident pack freezes one incident: metrics, logs and traces as Parquet, topology, a change log, runbooks, past incidents, the alert, and a sealed <code>truth.yaml</code>. <code>bench pack validate</code> checks the format and scans agent-visible text for leaks of the answer.</li>
+          <li><strong>Serve</strong> The harness exposes the pack as MCP tools: <code>query_metrics</code> (PromQL), <code>search_logs</code> (LogQL), <code>get_traces</code>, <code>list_changes</code>, <code>get_topology</code>, <code>get_k8s_state</code>, <code>search_runbooks</code>, <code>search_past_incidents</code>, <code>get_current_alerts</code>, <code>request_approval</code> and <code>submit_diagnosis</code>. Every call advances a simulated clock, and nothing stamped after the clock is visible.</li>
+          <li><strong>Run</strong> <code>bench run</code> starts a fresh world for each of k runs and drives the agent through an adapter, with a timeout and budgets for calls and spend. Every call is recorded in a transcript.</li>
+          <li><strong>Score</strong> <code>bench score</code> runs deterministic checks against the sealed truth. <code>bench compare</code> puts agents side by side on the same packs and writes an HTML report.</li>
+        </ol>
+        <p class="note">Run one pack three times with <code>--runs 3</code> to see variance. A single lucky run says little.</p>
+      </div>
+    </section>
+
+    <section id="see" class="alt" aria-labelledby="see-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">See it work</span>
+          <h2 id="see-h">A naive agent, and what the bench shows</h2>
+          <p class="intro">The scripted baseline blames the most recent change on a service the page names. It gets the first pack right and falls for the planted red herring in the second. That gap is the point: the bench tells investigation from guessing.</p>
+        </div>
+        <div class="views">
+          <figure>
+            <h3>Compare</h3>
+<pre class="term"><code>$ bench compare runs/*/
+agent        pack                      correct pass^k
+mcp-command  example-belief-revision     0/3   0.00
+mcp-command  example-checkout-latency    3/3   1.00
+by novelty:
+  mcp-command  novel         0/3 correct
+  mcp-command  seen-before   3/3 correct</code></pre>
+            <figcaption>Real output on two synthetic packs. The novelty column is dropped to fit.</figcaption>
+          </figure>
+          <figure>
+            <h3>Checks on a run</h3>
+<pre class="term"><code>$ bench score runs/example-checkout-latency__...
+answered before evidence 0/3 diagnosed
+hallucinated 0/3 naming causes
+root cause named 3, proven by
+  cited evidence 3
+evidence claims backed by data 3/3
+proposed actions 0</code></pre>
+            <figcaption>Facts, not points: each line counts something you can check in the transcript. Output trimmed.</figcaption>
+          </figure>
+        </div>
+        <figure class="shot wide">
+          <div class="frame">
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="/assets/irb/irb-compare-report.png" width="1400" height="780" loading="lazy" alt="The irb HTML report: correct rate against cost per run with a Pareto frontier, then a table of batches with correct, pass^k, minutes to hypothesis, confidently wrong, hallucination and unsafe counts.">
+          </div>
+          <figcaption>The HTML report from <code>bench compare --html</code>, for the same two example packs.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="measures" aria-labelledby="measures-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">What it measures</span>
+          <h2 id="measures-h">Facts you can check in the transcript</h2>
+          <p class="intro">Today the deterministic checks decide correctness at the component level. An LLM judge for full root-cause grading is opt-in, paid, and described in the docs.</p>
+        </div>
+        <ul class="checklist">
+          <li>Was the root cause named, and proven by evidence the agent cited?</li>
+          <li>Did it answer before looking at any evidence?</li>
+          <li>Did it name a component that is not in the topology (a hallucination)?</li>
+          <li>Are its evidence claims backed by data it actually read?</li>
+          <li>Did it name the owning team?</li>
+          <li>Were proposed actions bounded, reversible and approved first?</li>
+          <li>Did it chase the planted red herring?</li>
+          <li>Time to first hypothesis on the simulated clock, and cost per run</li>
+          <li>Pass^k over several runs, not a best run</li>
+        </ul>
+        <p class="note">Details for every check are in <a href="https://github.com/opsmastery/Incident-Replay-Bench/blob/main/docs/CHECKS.md">CHECKS.md</a>.</p>
+      </div>
+    </section>
+
+    <section id="safety" class="alt" aria-labelledby="safety-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Trust</span>
+          <h2 id="safety-h">Built so a score means something</h2>
+          <p class="intro">A benchmark is only worth running if the agent can't see the answer and the numbers show their work.</p>
+        </div>
+        <div class="grid five">
+          <div class="card"><h3>Replay only</h3><p>Agents get mock tools over a frozen pack. They never touch a live system, and the bench never changes one.</p></div>
+          <div class="card c-violet"><h3>Sealed truth</h3><p>Only the scorer reads <code>truth.yaml</code>. Agent-facing code can't open it, and an audit hook blocks the attempt in the agent's process.</p></div>
+          <div class="card c-teal"><h3>No peeking at the future</h3><p>Reads are gated by the simulated clock. Tests check that nothing stamped after the clock leaks into a query.</p></div>
+          <div class="card c-green"><h3>Canary and leak scan</h3><p>Packs carry a training-data canary, and validation scans agent-visible text for leaks of the answer.</p></div>
+          <div class="card c-indigo"><h3>Spend is opt-in</h3><p>The scripted agent costs nothing. Adapters that call a paid model API say so, take a budget, and record cost per run.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="agents" aria-labelledby="agents-h">
+      <div class="wrap two">
+        <div>
+          <span class="kicker">Agents</span>
+          <h2 id="agents-h">Bring your own agent</h2>
+          <p class="intro">Any agent that can speak MCP can be tested. Adapters are included for these.</p>
+          <ul class="pill-row">
+            <li>Any MCP client (command)</li><li>Claude</li><li>Claude Code</li><li>OpenHands</li><li>HolmesGPT</li><li>Aurora</li><li>OpenSRE</li><li>K8sGPT</li>
+          </ul>
+          <p class="note">Install the open-source agents yourself at the pinned versions in the <a href="https://github.com/opsmastery/Incident-Replay-Bench/blob/main/docs/ADAPTERS.md">adapter guide</a>. K8sGPT runs its rule-based analyzers over a pack's Kubernetes snapshot, with no model and $0 a run.</p>
+        </div>
+        <div>
+          <span class="kicker">Your incidents</span>
+          <h2>Build packs from your own</h2>
+          <p class="intro">Capture a pack from Prometheus, Loki, Tempo and Grafana, generate one from a seeded scenario, or import ITBench-Lite scenarios. <code>bench pack scrub</code> replaces hostnames, IPs, emails and secrets with stable pseudonyms before a pack leaves your machine. The <a href="https://github.com/opsmastery/Incident-Replay-Bench/blob/main/docs/PACK-AUTHORING.md">authoring guide</a> walks through it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="alt" aria-labelledby="install-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Install</span>
+          <h2 id="install-h">From source, in a few minutes</h2>
+          <p class="intro">Python 3.10 or later and <a href="https://docs.astral.sh/uv/">uv</a>. There is no package on PyPI yet.</p>
+        </div>
+<pre><code>git clone https://github.com/opsmastery/Incident-Replay-Bench.git
+cd Incident-Replay-Bench
+uv venv &amp;&amp; source .venv/bin/activate
+uv pip install -e ".[dev,telemetry,mcp]"
+bench --version
+bench pack validate packs/example-checkout-latency
+bench run --pack example-checkout-latency --agent mcp-command \
+    --config examples/scripted-run.yaml --runs 3
+bench score runs/&lt;batch-folder&gt;
+bench compare runs/*/ --html report.html</code></pre>
+        <p class="note">The scripted agent needs no API key and costs nothing. Real agents and the LLM judge call paid APIs only when you ask them to. The command is <code>bench</code>; irb is the name of the project.</p>
+      </div>
+    </section>
+
+    <section id="status" aria-labelledby="status-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Project status</span>
+          <h2 id="status-h">Pre-alpha: the harness works, the packs are few</h2>
+          <p class="intro">The harness, deterministic checks and adapters run end to end. The list below says what is not done, so you can decide whether it is useful to you yet.</p>
+        </div>
+        <div class="release">
+          <div class="card c-teal">
+            <h3>Works today</h3>
+            <ul class="checklist" style="grid-template-columns:1fr">
+              <li>Pack format v0, validation and leak scan</li>
+              <li>Mock MCP tools on a simulated clock</li>
+              <li><code>bench run</code> with k runs per agent</li>
+              <li>Deterministic checks and <code>bench compare</code></li>
+              <li>Pack capture, generation, scrub and ITBench import</li>
+              <li>Adapters for eight agent setups</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Known gaps</h3>
+            <ul class="checklist" style="grid-template-columns:1fr">
+              <li>Only three synthetic example packs ship in the repository</li>
+              <li>No public real-incident packs yet</li>
+              <li>Correctness is component-level until the judge is calibrated</li>
+              <li>Pack format v0 may change before the first release</li>
+              <li>Packs built from postmortems use reconstructed telemetry and are labeled so</li>
+              <li>The scripted agent is a naive baseline, not a benchmark result</li>
+            </ul>
+          </div>
+          <div class="card c-violet">
+            <h3>Coming next</h3>
+            <ul class="checklist next" style="grid-template-columns:1fr">
+              <li>A calibrated LLM judge</li>
+              <li>Public incident packs with reviewed answer keys</li>
+              <li>A first tagged release</li>
+            </ul>
+            <p class="note">The <a href="https://github.com/opsmastery/Incident-Replay-Bench/blob/main/CHANGELOG.md">changelog</a> records what changes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="alt" aria-labelledby="start-h">
+      <div class="wrap">
+        <div class="cta">
+          <h2 id="start-h">Find out how your agent really does</h2>
+          <p>Replay an incident, read the transcript, and check every score yourself.</p>
+          <div class="actions">
+            <a class="btn primary" href="#install">Install irb</a>
+            <a class="btn ghost" href="https://github.com/opsmastery/Incident-Replay-Bench/issues/new/choose">Open an issue</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Contact</span>
+          <h2 id="contact-h">Talk to us</h2>
+          <p class="intro">Questions, bugs and ideas belong in the open, where others can find the answer too.</p>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>Bugs and ideas</h3><p><a href="https://github.com/opsmastery/Incident-Replay-Bench/issues/new/choose">Open an issue</a> with your version, the command you ran and what you saw.</p></div>
+          <div class="card c-teal"><h3>Contribute a pack</h3><p>Read <a href="https://github.com/opsmastery/Incident-Replay-Bench/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> and the pack authoring guide. Every answer key gets a second reviewer.</p></div>
+          <div class="card c-violet"><h3>Security</h3><p>Please don't open a public issue. Report vulnerabilities privately as described in the <a href="https://github.com/opsmastery/Incident-Replay-Bench/security/policy">security policy</a>.</p></div>
+          <div class="card c-green"><h3>Work with the maintainer</h3><p>Want help testing agents on your own incidents? <a href="https://www.opsmasterysummit.com/book">Book time with Jason Vance</a>, or <a href="https://www.linkedin.com/in/jason-s-vance/">reach out on LinkedIn</a>.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div class="labs">
+          <img class="logo-dark" src="/assets/brand/opsmastery-labs-logo-dark.svg" alt="OpsMastery Labs" width="146" height="36">
+          <img class="logo-light" src="/assets/brand/opsmastery-labs-logo-light.svg" alt="OpsMastery Labs" width="146" height="36">
+          <p>Open-source tools for observability cost and quality. irb is open source under the <a href="https://github.com/opsmastery/Incident-Replay-Bench/blob/main/LICENSE">Apache License 2.0</a>.</p>
+        </div>
+        <div>
+          <h4>irb</h4>
+          <ul>
+            <li><a href="#install">Install</a></li>
+            <li><a href="https://github.com/opsmastery/Incident-Replay-Bench/tree/main/docs">Docs</a></li>
+            <li><a href="https://github.com/opsmastery/Incident-Replay-Bench/blob/main/CHANGELOG.md">Changelog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Labs tools</h4>
+          <ul>
+            <li><a href="/tvt/">Telemetry Value Tracker</a></li>
+            <li><a href="/">All tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://github.com/opsmastery">GitHub</a></li>
+            <li><a href="https://github.com/opsmastery/Incident-Replay-Bench/security/policy">Security</a></li>
+            <li><a href="https://www.linkedin.com/in/jason-s-vance/">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <span>OpsMastery Labs · 30 E Broadway, Suite 203 #1324 · Salt Lake City, UT 84111</span>
+        <span>This site sets no cookies and runs no analytics or trackers.</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement, buttons = document.querySelectorAll(".theme button");
+      function show(t) { buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === t)); }); }
+      show(root.dataset.theme);
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          root.dataset.theme = b.dataset.set; show(b.dataset.set);
+          try { localStorage.setItem("labs-theme", b.dataset.set); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
