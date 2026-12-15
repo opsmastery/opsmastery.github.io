@@ -299,7 +299,7 @@ tvt init --grafana https://grafana.example.com --prom https://prometheus.example
         <div class="section-head">
           <span class="kicker">The OpsMastery Labs suite</span>
           <h2 id="suite-h">One family of tools for observability cost and quality</h2>
-          <p class="intro">tvt is the first of a set of open-source tools from OpsMastery Labs. They share one CLI shape, one report format and one rule: every number traces back to evidence.</p>
+          <p class="intro">tvt is the first of six open-source tools from OpsMastery Labs. They share JSON and HTML reports, read before they change anything, and follow one rule: every number traces back to evidence.</p>
         </div>
         <div class="suite">
           <article class="tool current">
@@ -309,7 +309,7 @@ tvt init --grafana https://grafana.example.com --prom https://prometheus.example
             <a class="more" href="#install">Install tvt</a>
           </article>
           <article class="tool">
-            <div class="top"><img src="/assets/tools/fcr-mark.svg" alt="" width="44" height="44"><span class="status planned">Planned</span></div>
+            <div class="top"><img src="/assets/tools/fcr-mark.svg" alt="" width="44" height="44"><span class="status planned">Coming soon</span></div>
             <h3>FOCUS Cost Receiver<small>fcr</small></h3>
             <p>Turns billing data in the FinOps FOCUS format into OpenTelemetry or Prometheus metrics, so spend sits next to usage. Part of the tvt family: it lets tvt report savings in billed dollars.</p>
           </article>
@@ -325,8 +325,18 @@ tvt init --grafana https://grafana.example.com --prom https://prometheus.example
             <p>Moves dashboards, monitors and SLOs out of a vendor into open formats, skips what nobody uses, and checks the alerts still fire the same.</p>
             <a class="more" href="/omk/">See omk</a>
           </article>
+          <article class="tool">
+            <div class="top"><img src="/assets/tools/tea-mark.svg" alt="" width="44" height="44"><span class="status planned">Coming soon</span></div>
+            <h3>Token Efficiency Analyzer<small>tea</small></h3>
+            <p>Finds wasted tokens in the LLM traffic you already record, and tells each team what to change and what it saves in dollars a month.</p>
+          </article>
+          <article class="tool">
+            <div class="top"><img src="/assets/tools/aqa-mark.svg" alt="" width="44" height="44"><span class="status planned">Coming soon</span></div>
+            <h3>Alert Quality Analyzer<small>aqa</small></h3>
+            <p>Measures which alerts are worth waking someone for, and proposes backtested rule changes for the ones that aren't.</p>
+          </article>
         </div>
-        <p class="note">Want early access to a tool that isn't public yet? <a href="https://github.com/opsmastery/tvt/discussions">Say so in Discussions</a> or <a href="https://www.linkedin.com/in/jason-s-vance/">reach out on LinkedIn</a>.</p>
+        <p class="note">Want early access to a tool that isn't public yet? <a href="mailto:hello@opsmastery.dev">Email us</a> or follow the <a href="https://github.com/opsmastery">GitHub org</a> to see new repos first.</p>
       </div>
     </section>
 
@@ -355,7 +365,7 @@ tvt init --grafana https://grafana.example.com --prom https://prometheus.example
           <div class="card"><h3>Questions and ideas</h3><p><a href="https://github.com/opsmastery/tvt/discussions">GitHub Discussions</a>: ask how to fit tvt to your stack, or suggest what it should read next.</p></div>
           <div class="card c-teal"><h3>Bugs</h3><p><a href="https://github.com/opsmastery/tvt/issues/new/choose">Open an issue</a> with your tvt version, the command you ran and what you saw.</p></div>
           <div class="card c-violet"><h3>Security</h3><p>Please don't open a public issue. Report vulnerabilities privately as described in the <a href="https://github.com/opsmastery/tvt/security/policy">security policy</a>.</p></div>
-          <div class="card c-green"><h3>Work with the maintainer</h3><p>Want help applying tvt to your observability stack? <a href="https://www.opsmasterysummit.com/book">Book time with Jason Vance</a>, or <a href="https://www.linkedin.com/in/jason-s-vance/">reach out on LinkedIn</a>.</p></div>
+          <div class="card c-green"><h3>Work with the maintainer</h3><p>Want help applying tvt to your observability stack? See the <a href="/cost-audit/">cost audit</a>, <a href="https://www.opsmasterysummit.com/book">book time with Jason Vance</a>, or <a href="https://www.linkedin.com/in/jason-s-vance/">reach out on LinkedIn</a>.</p></div>
         </div>
       </div>
     </section>
@@ -379,11 +389,12 @@ tvt init --grafana https://grafana.example.com --prom https://prometheus.example
           </ul>
         </div>
         <div>
-          <h4>Labs suite</h4>
+          <h4>OpsMastery Labs</h4>
           <ul>
-            <li><a href="#suite">FOCUS Cost Receiver</a></li>
             <li><a href="/irb/">Incident Replay Bench</a></li>
             <li><a href="/omk/">Observability Migration Kit</a></li>
+            <li><a href="/#tools">All six tools</a></li>
+            <li><a href="/cost-audit/">Cost audit</a></li>
           </ul>
         </div>
         <div>
