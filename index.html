@@ -33,7 +33,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="announce"><span class="tag">New</span>omk and irb are open source<span class="long">: move a vendor's dashboards and monitors to open formats, or score an AI SRE agent on real incidents</span>. <a href="/omk/">See omk</a> or <a href="/irb/">irb</a></div>
+  <div class="announce"><span class="tag">New</span>tea and aqa join the suite<span class="long">: find wasted LLM tokens, or find the alerts not worth waking someone for. Both are coming soon</span>. <a href="#tools">See the suite</a></div>
   <header class="site">
     <div class="wrap">
       <a class="brand" href="/">
@@ -61,7 +61,7 @@
       <div class="wrap hero">
         <a class="badge" href="/tvt/"><span class="pill">tvt v0.1.0</span>Our first tool is out</a>
         <h1>Spend less on observability. <span class="grad-text">Keep what matters.</span></h1>
-        <p class="lead">OpsMastery Labs builds open-source tools for the people who run observability platforms: find what nobody reads, put billed cost next to usage, test AI agents on real incidents, and leave a vendor without losing what matters. Every number traces back to evidence.</p>
+        <p class="lead">OpsMastery Labs builds open-source tools for the people who run observability platforms: find what nobody reads, put billed cost next to usage, test AI agents on real incidents, find wasted AI tokens and noisy alerts, and leave a vendor without losing what matters. Every number traces back to evidence.</p>
         <div class="actions">
           <a class="btn primary" href="#tools">Explore the tools</a>
           <a class="btn ghost" href="https://github.com/opsmastery">GitHub</a>
@@ -91,7 +91,7 @@
             <div class="links"><a class="more" href="/tvt/">Website</a><a class="more" href="https://github.com/opsmastery/tvt">GitHub</a></div>
           </article>
           <article class="tool">
-            <div class="top"><img src="/assets/tools/fcr-mark.svg" alt="" width="44" height="44"><span class="status planned">Planned</span></div>
+            <div class="top"><img src="/assets/tools/fcr-mark.svg" alt="" width="44" height="44"><span class="status planned">Coming soon</span></div>
             <h3>FOCUS Cost Receiver<small>fcr</small></h3>
             <p>Turns billing data in the FinOps FOCUS format into OpenTelemetry or Prometheus metrics, so spend sits next to usage in the dashboards you already have. Part of the tvt family: it lets tvt report savings in billed dollars.</p>
           </article>
@@ -106,6 +106,16 @@
             <h3>Observability Migration Kit<small>omk</small></h3>
             <p>Moves dashboards, monitors and SLOs out of a vendor into open formats, skips what nobody uses, and replays old and new alerts on the same data to check they still fire the same.</p>
             <div class="links"><a class="more" href="/omk/">Website</a><a class="more" href="https://github.com/opsmastery/migration-kit">GitHub</a></div>
+          </article>
+          <article class="tool">
+            <div class="top"><img src="/assets/tools/tea-mark.svg" alt="" width="44" height="44"><span class="status planned">Coming soon</span></div>
+            <h3>Token Efficiency Analyzer<small>tea</small></h3>
+            <p>Finds wasted tokens in the LLM traffic you already record, tells each team what to change and what it saves in dollars a month, and measures the saving after the fix ships. Reads OpenTelemetry GenAI spans and LiteLLM spend logs. Never sits in the request path.</p>
+          </article>
+          <article class="tool">
+            <div class="top"><img src="/assets/tools/aqa-mark.svg" alt="" width="44" height="44"><span class="status planned">Coming soon</span></div>
+            <h3>Alert Quality Analyzer<small>aqa</small></h3>
+            <p>Reads your alert and paging history, measures which alerts are worth waking someone for, and proposes fixes for the ones that aren't. Each fix is a rule change backed by a backtest, and it lands as a pull request a human reviews.</p>
           </article>
         </div>
         <p class="note">Want early access to a tool that isn't public yet? <a href="mailto:hello@opsmastery.dev">Email us</a> or follow the <a href="https://github.com/opsmastery">GitHub org</a> to see new repos first.</p>
@@ -184,6 +194,8 @@
           <ul>
             <li><a href="/tvt/">Telemetry Value Tracker</a></li>
             <li><a href="#tools">FOCUS Cost Receiver</a></li>
+            <li><a href="#tools">Token Efficiency Analyzer</a></li>
+            <li><a href="#tools">Alert Quality Analyzer</a></li>
             <li><a href="/irb/">Incident Replay Bench</a></li>
             <li><a href="/omk/">Observability Migration Kit</a></li>
           </ul>
