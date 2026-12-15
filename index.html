@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpsMastery Labs: open-source tools for observability cost and quality</title>
-  <meta name="description" content="OpsMastery Labs builds open-source tools for observability cost and quality: tvt finds the telemetry nobody reads, with a migration kit for leaving a vendor, an incident replay bench for AI SRE agents and a FOCUS cost receiver alongside it.">
+  <meta name="description" content="Open-source tools for the SRE, platform and FinOps teams who run and pay for observability: find the telemetry nobody reads, put billed cost next to usage, score AI SRE agents on real incidents, cut noisy alerts and wasted LLM tokens, and leave a vendor safely.">
   <link rel="canonical" href="https://opsmastery.dev/">
   <meta name="theme-color" content="#0b1222">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -43,6 +43,7 @@
       <nav aria-label="Main">
         <ul>
           <li class="hide-sm"><a href="#tools">Tools</a></li>
+          <li class="hide-sm"><a href="#roles">Who it's for</a></li>
           <li class="hide-sm"><a href="#services">Cost audit</a></li>
           <li class="hide-sm"><a href="#principles">Principles</a></li>
           <li class="hide-sm"><a href="#about">About</a></li>
@@ -61,7 +62,7 @@
       <div class="wrap hero">
         <a class="badge" href="/tvt/"><span class="pill">tvt v0.1.0</span>Our first tool is out</a>
         <h1>Spend less on observability. <span class="grad-text">Keep what matters.</span></h1>
-        <p class="lead">OpsMastery Labs builds open-source tools for the people who run observability platforms: find what nobody reads, put billed cost next to usage, test AI agents on real incidents, find wasted AI tokens and noisy alerts, and leave a vendor without losing what matters. Every number traces back to evidence.</p>
+        <p class="lead">OpsMastery Labs builds open-source tools for the SRE, platform and FinOps teams who run and pay for observability: find what nobody reads, put billed cost next to usage, test AI agents on real incidents, find wasted AI tokens and noisy alerts, and leave a vendor without losing what matters. Every number traces back to evidence.</p>
         <div class="actions">
           <a class="btn primary" href="#tools">Explore the tools</a>
           <a class="btn ghost" href="https://github.com/opsmastery">GitHub</a>
@@ -69,7 +70,7 @@
         <ul class="proof" aria-label="What every Labs tool shares">
           <li>Apache 2.0</li>
           <li>Read-only by default</li>
-          <li>Signed releases</li>
+          <li>Nothing to host</li>
           <li>OpenTelemetry-native</li>
           <li>Vendor-neutral</li>
         </ul>
@@ -81,7 +82,7 @@
         <div class="section-head">
           <span class="kicker">The suite</span>
           <h2 id="tools-h">One family of tools for observability cost and quality</h2>
-          <p class="intro">They share one CLI shape (<code>init</code>, <code>scan</code>, <code>report</code>, <code>check</code>), JSON and HTML reports, and one rule: a tool that can't prove a claim says so.</p>
+          <p class="intro">Each one runs from a laptop or a CI job, reads before it changes anything, writes JSON and HTML reports, and follows one rule: a tool that can't prove a claim says so.</p>
         </div>
         <div class="suite">
           <article class="tool current">
@@ -122,7 +123,22 @@
       </div>
     </section>
 
-    <section id="services" class="alt" aria-labelledby="services-h">
+    <section id="roles" class="alt" aria-labelledby="roles-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Who it's for</span>
+          <h2 id="roles-h">Start with the question you get asked</h2>
+          <p class="intro">Observability cost lands on three desks at once. Each tool answers one of their questions with evidence you can check.</p>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>SRE and on-call</h3><p><strong>"Which pages are worth waking someone for, and does this AI SRE agent actually work?"</strong></p><p style="margin-top:10px">aqa measures every alert against your paging history and proposes backtested fixes. irb replays your real incidents against an agent and scores the root cause it finds.</p><p style="margin-top:10px"><a class="more" href="/irb/">See irb</a></p></div>
+          <div class="card c-teal"><h3>Platform and observability engineers</h3><p><strong>"What can we cut without breaking an alert, an SLO or a dashboard someone uses?"</strong></p><p style="margin-top:10px">tvt finds the metrics, labels and log streams nobody reads and cuts them with a reviewed pull request. omk moves dashboards and monitors off a vendor and proves the alerts still fire the same.</p><p style="margin-top:10px"><a class="more" href="/tvt/">See tvt</a> <a class="more" href="/omk/">See omk</a></p></div>
+          <div class="card c-violet"><h3>FinOps and engineering leaders</h3><p><strong>"Where is the money going, and can I put these savings in a forecast?"</strong></p><p style="margin-top:10px">tvt measures what each change saved after it merges, not before. fcr puts FOCUS billing data next to usage, and tea prices wasted LLM tokens per team in dollars a month.</p><p style="margin-top:10px"><a class="more" href="/renewal/">Before your renewal</a></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-h">
       <div class="wrap">
         <div class="section-head">
           <span class="kicker">Work with me</span>
@@ -137,7 +153,7 @@
       </div>
     </section>
 
-    <section id="principles" aria-labelledby="principles-h">
+    <section id="principles" class="alt" aria-labelledby="principles-h">
       <div class="wrap">
         <div class="section-head">
           <span class="kicker">Principles</span>
@@ -145,14 +161,14 @@
         </div>
         <div class="grid">
           <div class="card"><h3>Honesty over hype</h3><p>Every number a tool shows traces back to queries, configs or transcripts. Known gaps and limits are listed in the report and the docs, not hidden.</p></div>
-          <div class="card c-teal"><h3>Least lossy change first</h3><p>Changes go into the pipeline config you already run: Prometheus, Alloy, the OpenTelemetry Collector, Fluent Bit. Each one is validated before you see it.</p></div>
+          <div class="card c-teal"><h3>Least lossy change first</h3><p>Changes go into the config you already run: Prometheus, Alloy, the OpenTelemetry Collector, Fluent Bit, your alert rules. Each one is validated before you see it, and a person merges it.</p></div>
           <div class="card c-violet"><h3>Safe by default</h3><p>Read-only against your backends, tagged requests, and a run that loses a backend fails instead of returning partial results.</p></div>
           <div class="card c-indigo"><h3>Useful on its own</h3><p>Every tool is open source under Apache 2.0 and works without an account, an agent or anything to host.</p></div>
         </div>
       </div>
     </section>
 
-    <section id="about" class="alt" aria-labelledby="about-h">
+    <section id="about" aria-labelledby="about-h">
       <div class="wrap two">
         <div>
           <span class="kicker">About</span>
@@ -167,7 +183,7 @@
       </div>
     </section>
 
-    <section id="start" aria-labelledby="start-h">
+    <section id="start" class="alt" aria-labelledby="start-h">
       <div class="wrap">
         <div class="cta">
           <h2 id="start-h">Start with tvt</h2>
