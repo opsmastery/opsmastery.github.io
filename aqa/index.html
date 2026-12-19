@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>aqa: Alert Quality Analyzer · OpsMastery Labs</title>
+  <meta name="description" content="aqa reads your alert and paging history, measures which alerts are worth waking someone for, and proposes backtested rule fixes as pull requests a human reviews. Open source and read-only.">
+  <link rel="canonical" href="https://opsmastery.dev/aqa/">
+  <meta name="theme-color" content="#0b1222">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script>try{var t=localStorage.getItem("labs-theme");if(t==="light"||t==="auto"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpsMastery Labs">
+  <meta property="og:title" content="aqa: Alert Quality Analyzer">
+  <meta property="og:description" content="Find the alerts not worth waking someone for. Fix them with backtested pull requests.">
+  <meta property="og:url" content="https://opsmastery.dev/aqa/">
+  <meta property="og:image" content="https://opsmastery.dev/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "aqa (Alert Quality Analyzer)",
+    "softwareVersion": "0.1.0-rc.1",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Linux, macOS",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "url": "https://opsmastery.dev/aqa/",
+    "downloadUrl": "https://github.com/opsmastery/alert-quality/tree/v0.1.0-rc.1",
+    "codeRepository": "https://github.com/opsmastery/alert-quality",
+    "publisher": { "@type": "Organization", "name": "OpsMastery Labs", "url": "https://opsmastery.dev/" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="announce"><span class="tag">New</span>aqa v0.1.0-rc.1 is out<span class="long">: find the alerts not worth waking someone for, and fix them with backtested pull requests</span>. <a href="#install">Install it</a></div>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="/aqa/">
+        <img src="/assets/tools/aqa-mark.svg" alt="aqa" width="32" height="32">
+        <span class="by">an open-source tool by<strong>OpsMastery Labs</strong></span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li class="hide-sm"><a href="/">Labs</a></li>
+          <li class="hide-sm"><a href="#how">How it works</a></li>
+          <li class="hide-sm"><a href="#safety">Safety</a></li>
+          <li class="hide-sm"><a href="https://github.com/opsmastery/alert-quality/tree/main/docs">Docs</a></li>
+          <li><a href="https://github.com/opsmastery/alert-quality">GitHub</a></li>
+          <li><a class="nav-cta" href="#install">Install</a></li>
+        </ul>
+      </nav>
+      <div class="theme" role="group" aria-label="Color theme">
+        <button type="button" data-set="dark">Dark</button><button type="button" data-set="light">Light</button><button type="button" data-set="auto">Auto</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero-band">
+      <div class="wrap hero">
+        <a class="badge" href="#status"><span class="pill">v0.1.0-rc.1</span>Release candidate, open source</a>
+        <h1>Find the alerts nobody should be paged for. <span class="grad-text">Fix them with a backtest.</span></h1>
+        <p class="lead">aqa reads your alert and paging history and measures which alerts are worth waking someone for. For the ones that aren't, it proposes a rule change, backed by a backtest, as a pull request a human reviews. It judges and repairs alert rules. It never changes anything on its own.</p>
+        <div class="actions">
+          <a class="btn primary" href="#install">Get started</a>
+          <a class="btn ghost" href="https://github.com/opsmastery/alert-quality">View on GitHub</a>
+        </div>
+        <div><code class="install-line"><span class="p">$</span> aqa demo --out aqa-demo</code></div>
+        <ul class="proof" aria-label="Release facts">
+          <li>Apache 2.0</li>
+          <li>Read-only ingest</li>
+          <li>Python 3.10 or later</li>
+          <li>Demo needs no Prometheus</li>
+        </ul>
+        <div class="tiles" aria-label="What aqa promises">
+          <div class="tile c-cyan"><div class="label">Your alert sources</div><div class="value">Read-only</div></div>
+          <div class="tile c-teal"><div class="label">Every fix</div><div class="value">Backtested</div></div>
+          <div class="tile c-violet"><div class="label">Every change</div><div class="value">A person merges</div></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">How it works</span>
+          <h2 id="how-h">Ingest, measure, detect, backtest, propose</h2>
+          <p class="intro">One command line tool, run from a laptop or a CI job. Nothing to host.</p>
+        </div>
+        <ol class="steps">
+          <li><strong>Ingest</strong> <code>aqa ingest</code> reads history, read-only, into one DuckDB file: the Alertmanager webhook archive or the Prometheus <code>ALERTS</code> series, PagerDuty, Opsgenie, Grafana OnCall, Alertmanager silences, incident.io or an incident CSV, and an evidence feed of deploys, tickets and runbook runs.</li>
+          <li><strong>Measure</strong> <code>aqa report</code> scores every rule: pages, actionable rate, self-resolve rate, short-lived share, flap bursts, time to acknowledge, after-hours pages and incident coverage. Each rule gets a grade and a confidence.</li>
+          <li><strong>Detect</strong> Alerts that are never actioned, self-resolving, flapping, duplicated, failing to deliver, or set inside the metric's normal range. Findings are rolled up per rule, with the number of instances.</li>
+          <li><strong>Backtest</strong> aqa fetches each rule's history once, then simulates a grid of thresholds, <code>for</code> and <code>keep_firing_for</code> settings. A setting is only recommended if it still catches every incident the current one caught.</li>
+          <li><strong>Propose</strong> <code>aqa propose</code> writes the changed rule files, with comments and layout kept, and a pull request description with the evidence. It can commit to a new branch and open a draft pull request.</li>
+        </ol>
+        <p class="note">Start with <code>aqa demo</code>. It runs the whole pipeline on synthetic data, so you can read a report and a pull request description before you point aqa at anything real.</p>
+      </div>
+    </section>
+
+    <section id="outputs" class="alt" aria-labelledby="outputs-h">
+      <div class="wrap two">
+        <div>
+          <span class="kicker">Sources</span>
+          <h2 id="outputs-h">Reads the history you already keep</h2>
+          <ul class="pill-row"><li>Alertmanager archive</li><li>Prometheus ALERTS</li><li>PagerDuty</li><li>Opsgenie</li><li>Grafana OnCall</li><li>incident.io</li><li>Incident CSV</li></ul>
+          <p class="note">The scope is deliberately narrow: aqa doesn't group, route or silence alerts.</p>
+        </div>
+        <div>
+          <span class="kicker">What comes out</span>
+          <h2>A report and a pull request</h2>
+          <ul class="pill-row"><li>report.html</li><li>report.json</li><li>Changed rule files</li><li>PR.md with the evidence</li><li>Draft pull request</li></ul>
+          <p class="note">What counts as "actioned" is yours to define, in a policy file. <a href="https://github.com/opsmastery/alert-quality/blob/main/docs/policy.md">See the policy docs</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety" aria-labelledby="safety-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Safety</span>
+          <h2 id="safety-h">Built so it can't change your paging on its own</h2>
+          <p class="intro">Alert rules decide who gets woken up. aqa is designed around that.</p>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>Read-only</h3><p>Ingest reads from your sources and writes local files. Changes only leave as a branch and a draft pull request you ask for.</p></div>
+          <div class="card c-violet"><h3>Never partial</h3><p>If any source fails, the run fails. aqa never fills gaps with partial or sample data.</p></div>
+          <div class="card c-teal"><h3>Keys stay put</h3><p>Credentials come from environment variables named in the config, never from files or flags. Every request is tagged <code>Source=aqa</code>.</p></div>
+          <div class="card c-green"><h3>Checked before proposed</h3><p>Proposed rule files are checked with <code>promtool</code> when it is on your PATH, and a backtest must keep every incident the current rule caught.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="alt" aria-labelledby="install-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Install</span>
+          <h2 id="install-h">Try the demo, then use your own alerts</h2>
+          <p class="intro">The release candidate installs from its tag. It needs Python 3.10 or later.</p>
+        </div>
+<pre><code>uv tool install "git+https://github.com/opsmastery/alert-quality@v0.1.0-rc.1"
+aqa demo --out aqa-demo
+open aqa-demo/report.html        # the report
+cat aqa-demo/proposals/PR.md     # the pull request aqa would open</code></pre>
+        <p class="note">The demo uses synthetic data built from the lab cases: a flapping disk alert, two crash-loop alerts that always co-fire, a CPU threshold inside its normal range, a queue alert that clears itself, a failing Slack receiver and a missed incident.</p>
+        <p class="note">On your own alerts:</p>
+<pre><code>aqa init                       # writes a commented aqa.yaml
+aqa check                      # validates the config, the policy and the rule files
+aqa ingest --days 30           # reads 30 days of history
+aqa report                     # report.html and report.json
+aqa propose                    # changed rules, PR.md, changes.json</code></pre>
+      </div>
+    </section>
+
+    <section id="status" aria-labelledby="status-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Project status</span>
+          <h2 id="status-h">A release candidate</h2>
+          <p class="intro">v0.1.0-rc.1 is the first tagged build. Treat grades and proposed fixes as a review aid: read the backtest and the pull request before you merge anything. Known limits are listed in the repository.</p>
+        </div>
+        <div class="grid">
+          <div class="card c-teal"><h3>In v0.1.0-rc.1</h3><p><code>init</code>, <code>check</code>, <code>ingest</code>, <code>report</code>, <code>propose</code> and <code>demo</code>.</p></div>
+          <div class="card"><h3>Known limits</h3><p>Listed in <a href="https://github.com/opsmastery/alert-quality/blob/main/docs/limits.md">docs/limits.md</a>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="alt" aria-labelledby="start-h">
+      <div class="wrap">
+        <div class="cta">
+          <h2 id="start-h">See which of your pages are noise</h2>
+          <p>Run the demo, read the report, and decide for yourself. Nothing changes until you merge a pull request.</p>
+          <div class="actions">
+            <a class="btn primary" href="#install">Install aqa</a>
+            <a class="btn ghost" href="https://github.com/opsmastery/alert-quality/tree/main/docs">Read the docs</a>
+            <a class="btn ghost" href="https://github.com/opsmastery/alert-quality/issues">Open an issue</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div class="labs">
+          <img class="logo-dark" src="/assets/brand/opsmastery-labs-logo-dark.svg" alt="OpsMastery Labs" width="146" height="36">
+          <img class="logo-light" src="/assets/brand/opsmastery-labs-logo-light.svg" alt="OpsMastery Labs" width="146" height="36">
+          <p>Open-source tools for observability cost and quality. aqa is open source under the <a href="https://github.com/opsmastery/alert-quality/blob/main/LICENSE">Apache License 2.0</a>.</p>
+        </div>
+        <div>
+          <h4>aqa</h4>
+          <ul>
+            <li><a href="#install">Install</a></li>
+            <li><a href="https://github.com/opsmastery/alert-quality/tree/main/docs">Docs</a></li>
+            <li><a href="https://github.com/opsmastery/alert-quality">GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>OpsMastery Labs</h4>
+          <ul>
+            <li><a href="/tvt/">Telemetry Value Tracker</a></li>
+            <li><a href="/omk/">Observability Migration Kit</a></li>
+            <li><a href="/irb/">Incident Replay Bench</a></li>
+            <li><a href="/#tools">All six tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://github.com/opsmastery">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/jason-s-vance/">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <span>OpsMastery Labs · 30 E Broadway, Suite 203 #1324 · Salt Lake City, UT 84111</span>
+        <span>This site sets no cookies and runs no analytics or trackers.</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement, buttons = document.querySelectorAll(".theme button");
+      function show(t) { buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === t)); }); }
+      show(root.dataset.theme);
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          root.dataset.theme = b.dataset.set; show(b.dataset.set);
+          try { localStorage.setItem("labs-theme", b.dataset.set); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
