@@ -2,7 +2,7 @@
 
 The OpsMastery Labs home page, served by GitHub Pages at https://opsmastery.dev/.
 
-Plain HTML and CSS, no build step and no trackers. Pages deploys from the `main` branch root; the `CNAME` file holds the domain.
+Plain HTML and CSS, no build step. Pages load Google Tag Manager (GTM-NRHK9DCQ) for visit and ad measurement. Pages deploys from the `main` branch root; the `CNAME` file holds the domain.
 
 | Path | What |
 | --- | --- |
