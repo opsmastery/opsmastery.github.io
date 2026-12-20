@@ -1,8 +1,10 @@
 /* OpsMastery Labs site, Direction B brand.
    Ink and white with one brand color, signal cyan. Tool accent colors are
    for the tool marks only, never for UI. No gradients, glows or dashed
-   decoration. Text uses Geist (Google Fonts) and falls back to the system
-   stack. */
+   decoration. Text uses Geist, served from assets/fonts (SIL OFL 1.1), so the
+   site makes no third-party font requests. */
+@font-face { font-family: "Geist"; src: url("/assets/fonts/Geist-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("/assets/fonts/Geist-SemiBold.ttf") format("truetype"); font-weight: 500 700; font-style: normal; font-display: swap; }
 :root {
   --bg: #0B1020;
   --bg-2: #0F1528;
