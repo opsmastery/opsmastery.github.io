@@ -28,12 +28,12 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "omk (Observability Migration Kit)",
-    "softwareVersion": "0.1.0-rc.3",
+    "softwareVersion": "0.1.0-rc.4",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Linux, macOS",
     "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "url": "https://opsmastery.dev/omk/",
-    "downloadUrl": "https://github.com/opsmastery/migration-kit/releases/tag/v0.1.0-rc.3",
+    "downloadUrl": "https://github.com/opsmastery/migration-kit/releases/tag/v0.1.0-rc.4",
     "codeRepository": "https://github.com/opsmastery/migration-kit",
     "publisher": { "@type": "Organization", "name": "OpsMastery Labs", "url": "https://opsmastery.dev/" },
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -45,7 +45,7 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NRHK9DCQ" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#main">Skip to content</a>
-  <div class="announce"><span class="tag">New</span>omk v0.1.0-rc.3 is out<span class="long">: parity checks that read Datadog, APM and integration mapping packs, and safer pruning</span>. <a href="#install">Install it</a></div>
+  <div class="announce"><span class="tag">New</span>omk v0.1.0-rc.4 is out<span class="long">: Datadog log monitors to Loki rules, log and span panels for Grafana, and a read-only Dynatrace extract</span>. <a href="#install">Install it</a></div>
   <header class="site">
     <div class="wrap">
       <a class="brand" href="/omk/">
@@ -71,7 +71,7 @@
   <main id="main">
     <div class="hero-band">
       <div class="wrap hero">
-        <a class="badge" href="#status"><span class="pill">v0.1.0-rc.3</span>Release candidate, open source</a>
+        <a class="badge" href="#status"><span class="pill">v0.1.0-rc.4</span>Release candidate, open source</a>
         <h1>Move your dashboards and monitors. <span class="grad-text">Check they behave the same.</span></h1>
         <p class="lead">omk reads dashboards, monitors and SLOs out of a vendor and translates them to Prometheus rules, Perses or Grafana dashboards and OpenSLO. Every asset gets a fidelity grade and a plain note on anything that changed meaning. Then it replays old and new alerts over the same window, so a person can decide when to cut over.</p>
         <div class="actions">
@@ -219,13 +219,13 @@ opsmk check out: OK
         <div class="section-head">
           <span class="kicker">Install</span>
           <h2 id="install-h">Download, verify, run</h2>
-          <p class="intro">Archives for Linux and macOS, amd64 and arm64, from the <a href="https://github.com/opsmastery/migration-kit/releases/tag/v0.1.0-rc.3">v0.1.0-rc.3 release</a>. The command is <code>opsmk</code>; omk is the project's short name.</p>
+          <p class="intro">Archives for Linux and macOS, amd64 and arm64, from the <a href="https://github.com/opsmastery/migration-kit/releases/tag/v0.1.0-rc.4">v0.1.0-rc.4 release</a>. The command is <code>opsmk</code>; omk is the project's short name.</p>
         </div>
 <pre><code># macOS on Apple silicon; pick your platform's archive
-curl -fsSLO https://github.com/opsmastery/migration-kit/releases/download/v0.1.0-rc.3/opsmk_0.1.0-rc.3_darwin_arm64.tar.gz
-curl -fsSLO https://github.com/opsmastery/migration-kit/releases/download/v0.1.0-rc.3/checksums.txt
+curl -fsSLO https://github.com/opsmastery/migration-kit/releases/download/v0.1.0-rc.4/opsmk_0.1.0-rc.4_darwin_arm64.tar.gz
+curl -fsSLO https://github.com/opsmastery/migration-kit/releases/download/v0.1.0-rc.4/checksums.txt
 shasum -a 256 --ignore-missing -c checksums.txt
-tar -xzf opsmk_0.1.0-rc.3_darwin_arm64.tar.gz opsmk
+tar -xzf opsmk_0.1.0-rc.4_darwin_arm64.tar.gz opsmk
 ./opsmk --version</code></pre>
         <p class="note">To check the signature on <code>checksums.txt</code>, download <code>checksums.txt.sigstore.json</code> too and run <code>cosign verify-blob checksums.txt --bundle checksums.txt.sigstore.json</code> with the certificate identity and issuer in the <a href="https://github.com/opsmastery/migration-kit/blob/main/docs/guides/getting-started.md">install guide</a>. On Linux use <code>sha256sum</code> in place of <code>shasum -a 256</code>.</p>
         <p class="note">From source with Go 1.26 or later: clone the repository and run <code>make build</code> for <code>bin/opsmk</code>. Then try it without a vendor account:</p>
@@ -240,14 +240,16 @@ open out/report/fidelity.html</code></pre>
         <div class="section-head">
           <span class="kicker">Project status</span>
           <h2 id="status-h">A release candidate, validated on a lab</h2>
-          <p class="intro">v0.1.0-rc.3 is still validated on a lab, not a production estate. A run on one real estate is the gate for 1.0. The lab Datadog account behind rc.1 translated 88% of the seeded estate as exact or approximate, against a 70% gate. Treat grades and parity results as a review aid, not a guarantee.</p>
+          <p class="intro">v0.1.0-rc.4 is still validated on a lab, not a production estate. A run on one real estate is the gate for 1.0. The lab Datadog account behind rc.1 translated 88% of the seeded estate as exact or approximate, against a 70% gate. Treat grades and parity results as a review aid, not a guarantee.</p>
         </div>
         <div class="release">
           <div class="card c-teal">
-            <h3>In v0.1.0-rc.3</h3>
+            <h3>In v0.1.0-rc.4</h3>
             <ul class="checklist" style="grid-template-columns:1fr">
               <li><code>extract</code>, <code>assess</code>, <code>prune</code>, which keeps anything a kept asset depends on</li>
               <li><code>translate</code> to Prometheus, Perses, Grafana and OpenSLO, with APM and integration mapping packs and distributions as histograms</li>
+              <li>Datadog log monitors to Loki rules in LogQL, and log and span widgets to Loki and Tempo panels for Grafana</li>
+              <li>Dynatrace: a read-only <code>extract</code> through the platform APIs, and <code>prune</code> for Dashboards. Nothing is translated yet</li>
               <li><code>collector-config</code> for dual-write</li>
               <li><code>parity ingest</code>, <code>alerts</code> and <code>panels</code>, with the Datadog side read directly</li>
               <li><code>--api-url</code> and <code>--ca-file</code> to reach Datadog through a proxy</li>
