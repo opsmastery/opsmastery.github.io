@@ -9,8 +9,9 @@
   <title>tvt: Telemetry Value Tracker · OpsMastery Labs</title>
   <meta name="description" content="tvt finds the metrics, labels and log streams nobody reads, prices them, and opens a reviewed pull request to cut them. Open source, read-only, and safe by default. v0.1.0 is out.">
   <link rel="canonical" href="https://opsmastery.dev/tvt/">
-  <meta name="theme-color" content="#0b1222">
+  <meta name="theme-color" content="#0B1020">
   <link rel="icon" href="/assets/tvt/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/tvt/brand/tvt-favicon-512.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script>try{var t=localStorage.getItem("labs-theme");if(t==="light"||t==="auto"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
   <meta property="og:type" content="website">
@@ -20,7 +21,7 @@
   <meta property="og:url" content="https://opsmastery.dev/tvt/">
   <meta property="og:image" content="https://opsmastery.dev/assets/tvt/social-card.png">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:height" content="627">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -48,7 +49,7 @@
   <header class="site">
     <div class="wrap">
       <a class="brand" href="/tvt/">
-        <img class="logo-dark" src="/assets/tvt/brand/tvt-logo-dark.svg" alt="tvt" width="83" height="32"><img class="logo-light" src="/assets/tvt/brand/tvt-logo-light.svg" alt="tvt" width="83" height="32">
+        <img class="logo-dark" src="/assets/tvt/brand/tvt-logo-dark.svg" alt="tvt" width="73" height="32"><img class="logo-light" src="/assets/tvt/brand/tvt-logo-light.svg" alt="tvt" width="73" height="32">
         <span class="by">an open-source tool by<strong>OpsMastery Labs</strong></span>
       </a>
       <nav aria-label="Main">
@@ -309,35 +310,35 @@ tvt init --grafana https://grafana.example.com --prom https://prometheus.example
         </div>
         <div class="suite">
           <article class="tool current">
-            <div class="top"><img src="/assets/tvt/brand/favicon.svg" alt="" width="44" height="44"><span class="status live">v0.1.2</span></div>
+            <div class="top"><img class="logo-dark" src="/assets/tools/tvt-mark.svg" alt="" width="44" height="44"><img class="logo-light" src="/assets/tools/tvt-mark-light.svg" alt="" width="44" height="44"><span class="status live">v0.1.2</span></div>
             <h3>Telemetry Value Tracker<small>tvt</small></h3>
             <p>Finds the metrics, labels and log streams nobody reads, and cuts them with a reviewed pull request.</p>
             <a class="more" href="#install">Install tvt</a>
           </article>
           <article class="tool">
-            <div class="top"><img src="/assets/tools/fcr-mark.svg" alt="" width="44" height="44"><span class="status planned">Coming soon</span></div>
+            <div class="top"><img class="logo-dark" src="/assets/tools/fcr-mark.svg" alt="" width="44" height="44"><img class="logo-light" src="/assets/tools/fcr-mark-light.svg" alt="" width="44" height="44"><span class="status planned">Coming soon</span></div>
             <h3>FOCUS Cost Receiver<small>fcr</small></h3>
             <p>Turns billing data in the FinOps FOCUS format into OpenTelemetry or Prometheus metrics, so spend sits next to usage. Part of the tvt family: it lets tvt report savings in billed dollars.</p>
           </article>
           <article class="tool">
-            <div class="top"><img src="/assets/tools/irb-mark.svg" alt="" width="44" height="44"><span class="status dev">Pre-alpha</span></div>
+            <div class="top"><img class="logo-dark" src="/assets/tools/irb-mark.svg" alt="" width="44" height="44"><img class="logo-light" src="/assets/tools/irb-mark-light.svg" alt="" width="44" height="44"><span class="status dev">Pre-alpha</span></div>
             <h3>Incident Replay Bench<small>irb</small></h3>
             <p>Replays real past incidents against any AI SRE agent and scores how well it finds the root cause: accuracy, evidence, speed, cost and safety.</p>
             <a class="more" href="/irb/">See irb</a>
           </article>
           <article class="tool">
-            <div class="top"><img src="/assets/tools/omk-mark.svg" alt="" width="44" height="44"><span class="status dev">v0.1.0-rc.1</span></div>
+            <div class="top"><img class="logo-dark" src="/assets/tools/omk-mark.svg" alt="" width="44" height="44"><img class="logo-light" src="/assets/tools/omk-mark-light.svg" alt="" width="44" height="44"><span class="status dev">v0.1.0-rc.1</span></div>
             <h3>Observability Migration Kit<small>omk</small></h3>
             <p>Moves dashboards, monitors and SLOs out of a vendor into open formats, skips what nobody uses, and checks the alerts still fire the same.</p>
             <a class="more" href="/omk/">See omk</a>
           </article>
           <article class="tool">
-            <div class="top"><img src="/assets/tools/tea-mark.svg" alt="" width="44" height="44"><span class="status planned">Coming soon</span></div>
+            <div class="top"><img class="logo-dark" src="/assets/tools/tea-mark.svg" alt="" width="44" height="44"><img class="logo-light" src="/assets/tools/tea-mark-light.svg" alt="" width="44" height="44"><span class="status planned">Coming soon</span></div>
             <h3>Token Efficiency Analyzer<small>tea</small></h3>
             <p>Finds wasted tokens in the LLM traffic you already record, and tells each team what to change and what it saves in dollars a month.</p>
           </article>
           <article class="tool">
-            <div class="top"><img src="/assets/tools/aqa-mark.svg" alt="" width="44" height="44"><span class="status dev">v0.1.0-rc.1</span></div>
+            <div class="top"><img class="logo-dark" src="/assets/tools/aqa-mark.svg" alt="" width="44" height="44"><img class="logo-light" src="/assets/tools/aqa-mark-light.svg" alt="" width="44" height="44"><span class="status dev">v0.1.0-rc.1</span></div>
             <h3>Alert Quality Analyzer<small>aqa</small></h3>
             <p>Measures which alerts are worth waking someone for, and proposes backtested rule changes for the ones that aren't.</p>
             <div class="links"><a class="more" href="https://github.com/opsmastery/alert-quality">GitHub</a></div>
@@ -382,8 +383,8 @@ tvt init --grafana https://grafana.example.com --prom https://prometheus.example
     <div class="wrap">
       <div class="cols">
         <div class="labs">
-          <img class="logo-dark" src="/assets/brand/opsmastery-labs-logo-dark.svg" alt="OpsMastery Labs" width="146" height="36">
-          <img class="logo-light" src="/assets/brand/opsmastery-labs-logo-light.svg" alt="OpsMastery Labs" width="146" height="36">
+          <img class="logo-dark" src="/assets/brand/opsmastery-labs-logo-dark.svg" alt="OpsMastery Labs" width="216" height="32">
+          <img class="logo-light" src="/assets/brand/opsmastery-labs-logo-light.svg" alt="OpsMastery Labs" width="216" height="32">
           <p>Open-source tools for observability cost and quality. tvt is open source under the <a href="https://github.com/opsmastery/tvt/blob/main/LICENSE">Apache License 2.0</a>.</p>
         </div>
         <div>
