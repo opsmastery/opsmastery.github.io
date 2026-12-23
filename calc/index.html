@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NRHK9DCQ');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Observability pricing calculator · OpsMastery Labs</title>
+  <meta name="description" content="Compare what one observability workload costs at list price on 37 platforms, from Datadog and Splunk to Grafana Cloud and SigNoz. Every conversion shown. Runs in your browser.">
+  <link rel="canonical" href="https://opsmastery.dev/calc/">
+  <meta name="theme-color" content="#0B1020">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/brand/opsmastery-favicon-512.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/calc/calc.css">
+  <script>try{var t=localStorage.getItem("labs-theme");if(t==="light"||t==="auto"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpsMastery Labs">
+  <meta property="og:title" content="Observability pricing calculator">
+  <meta property="og:description" content="What one workload costs at list price on 37 observability platforms, with the math shown.">
+  <meta property="og:url" content="https://opsmastery.dev/calc/">
+  <meta property="og:image" content="https://opsmastery.dev/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NRHK9DCQ" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img class="logo-dark" src="/assets/brand/opsmastery-labs-logo-dark.svg" alt="OpsMastery Labs" width="216" height="32">
+        <img class="logo-light" src="/assets/brand/opsmastery-labs-logo-light.svg" alt="OpsMastery Labs" width="216" height="32">
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li class="hide-sm"><a href="/#tools">Tools</a></li>
+          <li class="hide-sm"><a href="/#services">Cost audit</a></li>
+          <li class="hide-sm"><a href="/#principles">Principles</a></li>
+          <li class="hide-sm"><a href="/#about">About</a></li>
+          <li><a href="https://github.com/opsmastery">GitHub</a></li>
+          <li><a class="nav-cta" href="/tvt/#install">Try tvt</a></li>
+        </ul>
+      </nav>
+      <div class="theme" role="group" aria-label="Color theme">
+        <button type="button" data-set="dark">Dark</button><button type="button" data-set="light">Light</button><button type="button" data-set="auto">Auto</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero-band">
+      <div class="wrap hero">
+        <span class="kicker">Free · runs in your browser · nothing is sent</span>
+        <h1>What would your telemetry cost on each platform?</h1>
+        <p class="lead">Enter what you send today. We price it at public list rates on the observability platforms that handle metrics, logs and traces together, and show every conversion we made.</p>
+      </div>
+    </div>
+
+    <section aria-label="Calculator">
+      <div class="wrap">
+        <div id="calc" data-prices="/calc/prices.json"><p>Loading prices…</p></div>
+        <noscript><p>The calculator needs JavaScript. It runs on this page and sends nothing anywhere.</p></noscript>
+      </div>
+    </section>
+
+    <section class="alt" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="how-h">How the numbers are made</h2>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>List prices, with a source</h3><p>Every price comes from a file with the vendor page it was read from and the date it was checked. A weekly job flags any price older than 60 days. Negotiated contracts often cost less.</p></div>
+          <div class="card c-teal"><h3>Every conversion shown</h3><p>Vendors bill on hosts, GB, events, spans, series or memory-hours. Select a platform to see each line of the math, and open "Conversions we used" for the assumptions.</p></div>
+          <div class="card c-violet"><h3>Open source</h3><p>The calculator and its price files are Apache-2.0. Spot a stale price? <a href="https://github.com/opsmastery/pricing-calculator">Open a pull request</a> with the vendor page you read.</p></div>
+        </div>
+        <p class="note">Want the real number for your bill, not a list price? <a href="/cost-audit/">See the cost audit</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div class="labs">
+          <img class="logo-dark" src="/assets/brand/opsmastery-labs-logo-dark.svg" alt="OpsMastery Labs" width="216" height="32">
+          <img class="logo-light" src="/assets/brand/opsmastery-labs-logo-light.svg" alt="OpsMastery Labs" width="216" height="32">
+          <p>Open-source tools for observability cost and quality. Tools are open source under the Apache License 2.0.</p>
+        </div>
+        <div>
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="/tvt/">Telemetry Value Tracker</a></li>
+            <li><a href="/#tools">FOCUS Cost Receiver</a></li>
+            <li><a href="/#tools">Token Efficiency Analyzer</a></li>
+            <li><a href="/#tools">Alert Quality Analyzer</a></li>
+            <li><a href="/irb/">Incident Replay Bench</a></li>
+            <li><a href="/omk/">Observability Migration Kit</a></li>
+            <li><a href="/calc/">Pricing calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>OpsMastery</h4>
+          <ul>
+            <li><a href="https://www.opsmasterysummit.com/">OpsMastery Summit</a></li>
+            <li><a href="/book/">Book time</a></li>
+            <li><a href="/cost-audit/">Cost audit</a></li>
+            <li><a href="/renewal/">Renewal readiness</a></li>
+            <li><a href="/cloud/">Cloud waitlist</a></li>
+            <li><a href="mailto:hello@opsmastery.dev">Email</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://github.com/opsmastery">GitHub</a></li>
+            <li><a href="https://github.com/opsmastery/tvt/discussions">Discussions</a></li>
+            <li><a href="mailto:security@opsmastery.dev">Security</a></li>
+            <li><a href="https://www.linkedin.com/in/jason-s-vance/">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <span>OpsMastery Labs · 30 E Broadway, Suite 203 #1324 · Salt Lake City, UT 84111</span>
+        <span>This site uses Google Tag Manager to measure visits and ad results. Booking is handled by Zoho Bookings.</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement, buttons = document.querySelectorAll(".theme button");
+      function show(t) { buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === t)); }); }
+      show(root.dataset.theme);
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          root.dataset.theme = b.dataset.set; show(b.dataset.set);
+          try { localStorage.setItem("labs-theme", b.dataset.set); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+  <script src="/calc/calc.js" defer></script>
+</body>
+</html>
